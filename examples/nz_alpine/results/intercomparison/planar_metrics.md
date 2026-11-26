@@ -1,0 +1,10 @@
+Mw > 7; site slip >= 1 m; rupture extent from slip >= 0.1 m. Conditional probability: of a recorded event within 50 yr after 309 yr without one, from the pooled intervals ('-': fewer than 5 intervals that long). Site values: median over realizations (RI, CV, SED) and median Mw of the recorded events. Passing ratios pooled over realizations; boundaries A at NZTM (1256.3, 5112.2) km, B at NZTM (1535.3, 5310.5) km, zone 10 km.
+
+| case | south RI / CV / SED / Mw | central RI / CV / SED / Mw | north RI / CV / SED / Mw | Mw > 7 per 10 kyr | median length [km] | full length | central also south | intervals > 309 yr S / C / N | P(50 yr) after 309 yr S / C / N | pass A from S / N (35 km) | pass A from S / N (70 km) | pass B from S / N (35 km) | pass B from S / N (70 km) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| reference | 283 / 0.21 / 7.3 / 8.30 | 292 / 0.12 / 7.6 / 8.30 | 405 / 0.33 / 4.0 / 8.31 | 53 | 554 | 0.23 | 1.00 | 0.30 / 0.33 / 0.63 | 1.00 / 1.00 / 0.38 | 0.94 / 0.94 | 0.94 / 0.94 | 0.46 / 0.50 | 0.45 / 0.50 |
+| characteristic | 243 / 0.17 / 6.6 / 8.27 | 241 / 0.18 / 6.5 / 8.27 | 429 / 0.28 / 4.2 / 8.28 | 44 | 558 | 0.22 | 0.99 | 0.00 / 0.00 / 0.72 | - / - / 0.03 | 1.00 / 1.00 | 0.99 / 1.00 | 0.36 / 0.67 | 0.33 / 0.67 |
+| scale_free | 278 / 0.49 / 6.4 / 8.15 | 302 / 0.45 / 6.7 / 8.22 | 495 / 0.38 / 4.8 / 8.27 | 231 | 32 | 0.03 | 0.56 | 0.52 / 0.56 / 0.90 | 0.55 / 0.53 / 0.27 | 0.58 / 0.62 | 0.54 / 0.60 | 0.51 / 0.33 | 0.49 / 0.33 |
+| soft_clock | 330 / 0.32 / 8.7 / 8.35 | 336 / 0.34 / 8.5 / 8.36 | 420 / 0.27 / 4.1 / 8.38 | 47 | 556 | 0.27 | 0.98 | 0.59 / 0.61 / 0.86 | 0.27 / 0.28 / 0.21 | 0.94 / 0.98 | 0.94 / 0.98 | 0.53 / 0.80 | 0.52 / 0.80 |
+| boundaries_10 | 272 / 0.34 / 6.8 / 8.03 | 253 / 0.34 / 6.4 / 8.06 | 2183 / 0.64 / 7.4 / 7.71 | 135 | 176 | 0.00 | 0.23 | 0.39 / 0.32 / 1.00 | 0.72 / 0.84 / 0.00 | 0.59 / 0.16 | 0.56 / 0.16 | 0.57 / 0.19 | 0.57 / 0.14 |
+| observed | 268 / 0.40 / 7.5 / - | 249 / 0.23 / 7.1 / - | 413 / 0.25 / 4.0 / - | | | | | | | | | | |

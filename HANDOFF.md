@@ -29,8 +29,14 @@ and what comes next.
   (clock, size rule, strength heterogeneity, segment-boundary barriers;
   50 realizations of 20,000 yr per case), record matching against the
   three paleoseismic records, and constraint-weighted predictions with
-  ranges (`results/sets/predictions.md`). What remains for the exercise
-  is exporting catalogs once the organisers specify a format.
+  ranges (`results/sets/predictions.md`). The analyses used to compare
+  the physics-based models (site magnitudes, rupture extent, passing
+  ratios at boundaries A and B, site intervals and displacements) are
+  reproduced for stochseis catalogs, with conditional probabilities added
+  (`intercomparison_figures.py`), and catalogs can be exported as plain
+  tables (`export_catalog.py`). Open: the organisers' definitions of
+  boundaries A and B (assumed: Jacksons and Springs Junction) and their
+  preferred exchange format.
 * **Implemented, not yet explored.** The hierarchical patch structure
   (`hier_*`, `stochseis/hierarchy.py`, E23 in `docs/experiments.md`):
   first single-fault runs only.
@@ -199,7 +205,9 @@ resemble a UCERF3 region, compared with the UCERF3 example.
 ### 6.3 Also pending
 
 * E23 sweep on the single fault (hierarchical patches).
-* Intercomparison catalog export from the constrained Alpine ensemble.
+* Intercomparison: confirm boundary definitions and exchange format;
+  place the physics-based models' emergent statistics inside the
+  stochastic ranges (README of `examples/nz_alpine/`, section 5).
 * L2 half-space operator (cutde, N4): accurate dip effects and, if
   wanted, stress transfer between sections.
 * Housekeeping: a line-by-line human review of the code; check the references in `docs/design.md` against the literature.

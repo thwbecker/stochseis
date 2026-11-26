@@ -166,3 +166,21 @@ def test_weighted_quantile():
     w = np.zeros(10)
     w[7] = 1.0
     assert wquantile(x, w, 0.05) == 7.0 and wquantile(x, w, 0.95) == 7.0
+
+
+def test_intercomparison_passing_and_conditional():
+    from intercomparison_figures import conditional_probability, passing
+    dt = [("e", int), ("t", float), ("mag", float), ("s0", float), ("s1", float), ("sh", float), ("zh", float)]
+    rup = np.array([(0, 0, 7.5, 0e3, 120e3, 20e3, 10e3),     # from the south, passes 100 km by 20 km
+                    (1, 1, 7.5, 0e3, 160e3, 20e3, 10e3),     # from the south, passes by 60 km
+                    (2, 2, 7.5, 0e3, 98e3, 20e3, 10e3),      # from the south, reaches the zone, stops
+                    (3, 3, 7.5, 0e3, 50e3, 20e3, 10e3),      # from the south, does not reach
+                    (4, 4, 7.5, 20e3, 200e3, 180e3, 10e3)],  # from the north, passes by 80 km
+                   dtype=dt)
+    c = passing(rup, 100e3, 10e3, [10e3, 50e3])
+    assert c[("south", 10e3)] == (3, 2) and c[("south", 50e3)] == (3, 1)
+    assert c[("north", 10e3)] == (1, 1) and c[("north", 50e3)] == (1, 1)
+    iv = np.array([100.0, 200, 300, 400, 500, 600])
+    p = conditional_probability(iv, [0.0, 150.0, 250.0], 150.0)
+    # at 0: 1 of 6 intervals ends before 150; at 150: 5 at risk, 1 (200) ends before 300; at 250: 4 at risk
+    assert np.isclose(p[0], 1 / 6) and np.isclose(p[1], 1 / 5) and np.isnan(p[2])

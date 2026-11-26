@@ -309,7 +309,109 @@ magnitudes of about 8.3, a moderate excess of large events over
 Gutenberg-Richter, Bath gaps of 1.3 and more, and large ruptures that
 mostly span the south and central sites together.
 
-## 5. Open points for the comparison with physics-based simulators
+## 5. The analyses of the intercomparison, applied to stochseis
+
+`intercomparison_figures.py` applies the analyses used to compare the
+physics-based models of the intercomparison to stochseis catalogs, with
+the same conventions: events of Mw > 7, site records of events with at
+least 1 m of slip at the site (no merging of close events), rupture
+extent from slip of at least 0.1 m, hypocentres at the nucleation patch.
+Each case takes the place of one code; where a code has one catalog, a
+case has several realizations, so the figures pool them and the passing
+ratios carry 5 to 95 percent ranges. One addition: the conditional
+probability of the next event at each site given the time since the
+last one.
+
+The figures below are a preview: five contrasting cases on a planar
+geometry reconstructed from the paleoseismic sites (a 755 km plane
+dipping 50 degrees to 20 km depth through the three sites; it has the
+same 4,901 patches at 2 km as the provided planar mesh), 2 realizations
+of 20,000 yr per case (`results/intercomparison/`). `run_test.sh` draws
+the same figures for the variable-dip geometry from the 50-realization
+sets; for the planar geometry, pass the planar posterior catalogs of the
+calibration campaign. Boundaries A and B are taken as the segment ends at
+Jacksons and Springs Junction (`--boundary` changes them); this is an
+assumption to be checked against the definitions used for the
+physics-based models.
+
+![Rupture extent through time](results/intercomparison/planar_extent.png)
+
+*Rupture extent through time (one realization per case, last 10 kyr):
+through-going ruptures in the reference, characteristic and soft-clock
+cases, many partial ruptures with scale-free sizes, segment-bounded
+ruptures with barriers at the segment boundaries.*
+
+![Passing ratios at boundaries A and B](results/intercomparison/planar_passing.png)
+
+*Passing ratios. Boundary A (Jacksons) passes 94 to 100 percent of the
+ruptures that reach it in the reference, characteristic and soft-clock
+cases, about 60 percent with scale-free sizes, and 16 percent of those
+coming from the north with segment-boundary barriers. Boundary B (Springs
+Junction, close to the north site on this geometry) passes a third to a
+half of the ruptures from the south (0.33 to 0.57); few ruptures reach it
+from the north (the numbers under the bars), so those ratios are poorly
+constrained.*
+
+![Conditional probability of the next site event](results/intercomparison/planar_conditional.png)
+
+*Probability of the next recorded event within 50 yr, given the time
+since the last one. Grey: a normal renewal model with the paleoseismic
+mean and standard deviation. With the same mean intervals, the regular
+cases are far more time-predictable than the observed spread implies:
+at the south and central sites the probability rises from near 0 to 1
+within about 100 yr. The dotted line marks 309 yr (since 1717; whether
+that was the last event at each site is to be checked).*
+
+Also written: site magnitudes ([figure](results/intercomparison/planar_magnitudes.png)),
+site intervals ([figure](results/intercomparison/planar_intervals.png)) and
+displacements ([figure](results/intercomparison/planar_displacements.png)),
+in the layout of the intercomparison, and a table of the comparison
+metrics for all cases
+([`planar_metrics.md`](results/intercomparison/planar_metrics.md)).
+
+**Exchanging catalogs.** `export_catalog.py` writes stochseis catalogs as
+plain tables for other groups: one row per Mw >= 7 rupture (time, Mw,
+moment, hypocentre in NZTM and depth, along-strike start and end, length,
+area, mean and maximum slip, triggering parent, slip at each site), and
+with `--patch-slip` the full slip distributions (event, patch, slip) with
+a patch table (NZTM coordinates, depth, along-strike and down-dip
+position, area, slip rate). Slip is on the stochseis patch grid, not on
+the triangles of the provided meshes; the patch table gives what is
+needed to map it.
+
+**Assessing differences between the models.** Recurrence intervals and
+displacements were tuned in every model, so their agreement says little.
+More informative comparisons:
+
+1. *Place each code inside the stochastic range.* For each emergent
+   statistic (site magnitudes, rupture lengths, passing ratios, co-rupture
+   of sites, hypocentre locations), compare a code's value with the
+   constraint-weighted distribution of the stochastic ensemble. A value
+   inside it does not distinguish that code from a model without physics;
+   a value outside it is what the code's physics adds.
+2. *Compare at equal catalog length.* Statistics from one 10,000 to
+   20,000 yr catalog carry sampling noise. Draw windows of each code's run
+   length from the stochastic realizations to obtain the spread expected
+   from sampling alone; differences between codes smaller than that
+   spread are not resolved (the passing ratios from the north at B are an
+   example).
+3. *Measure distances between distributions.* For each statistic, a
+   distance between distributions (for example Kolmogorov-Smirnov or
+   Wasserstein) between every pair of codes, against the distance between
+   two realizations of the same stochastic case, gives a matrix of which
+   codes differ beyond sampling, and a grouping of codes by behaviour.
+4. *Compare conditional and state-dependent statistics.* Whether passing
+   at a boundary depends on the time since the far side last ruptured,
+   how long after a partial rupture the adjacent segment follows, and
+   where hypocentres sit relative to the dip change are the statistics
+   most directly set by the physics (stress state and transfer) and least
+   by the tuning.
+5. *Compare forecasts.* The conditional probability of the next event at
+   each site, given the time since the last one, differs between models
+   with the same mean interval and is the quantity that matters for
+   hazard; the time elapsed since 1717 makes it concrete.
+
+## 6. Open points for the comparison with physics-based simulators
 
 A simulator demonstrates something beyond this baseline if it matches the
 paleoseismic records together with:
@@ -327,7 +429,7 @@ Shared predictions a simulator can be checked against: slip-predictable
 site records, hypocentres near the base of the seismogenic zone, and the
 ranges in section 4.3.
 
-## 6. Running
+## 7. Running
 
 From the repository root, with the meshes in `data/nz_alpine/`:
 
@@ -340,6 +442,11 @@ From the repository root, with the meshes in `data/nz_alpine/`:
     # a calibration campaign (ABC, posterior ensembles, summaries, figures)
     examples/nz_alpine/run_full_campaign.sh $NR_CPUS alpine_r7 100 3 10000 20 5 20000 \
         "planar_coarse variable_dip_coarse" examples/nz_alpine/abc7_regularity.json
+
+    # the analyses of the intercomparison for any set of cases, and a catalog export
+    python3 examples/nz_alpine/intercomparison_figures.py out/planar \
+        reference alpine_full/posterior_planar_coarse:v0000 ... --title "stochseis, planar geometry"
+    python3 examples/nz_alpine/export_catalog.py export/ alpine_sets/A_clock/cat_v0002_s1.npz --patch-slip
 
     # quick end-to-end checks (minutes)
     examples/nz_alpine/run_realization_sets.sh 1 alpine_sets_smoke 2 3000 A_clock
@@ -359,7 +466,9 @@ Scripts:
 * figure pages: `overview_figures.py` (page 1: seismicity statistics and
   recurrence), `nz_page.py` (page 2: site records in record-length
   windows, rupture patterns and sizes), `site_analysis.py` (page 3:
-  intercomparison panels), `record_match.py` (page 4: matching records
+  intercomparison panels), `intercomparison_figures.py` (the analyses
+  of the intercomparison with its conventions), `export_catalog.py`
+  (plain tables for exchange), `record_match.py` (page 4: matching records
   of the observed length), `spectrum_figures.py` (cases side by side);
 * synthesis: `control_summary.py`, `predictions.py`,
   `parameter_effects.py` (parameter effects pooled over ABC rounds),

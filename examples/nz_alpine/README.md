@@ -322,6 +322,13 @@ ratios carry 5 to 95 percent ranges. One addition: the conditional
 probability of the next event at each site given the time since the
 last one.
 
+`make_intercomparison_figures.sh` makes all of them in one call: the
+rows to insert in the poster figures (stochseis as one code, the
+calibrated reference model on the planar and the non-planar geometry,
+with all realizations pooled and with one realization per geometry), the
+effect of the controls (reference, scale-free sizes, segment-boundary
+barriers), and optionally the catalog export.
+
 The figures below are a preview: five contrasting cases on a planar
 geometry reconstructed from the paleoseismic sites (a 755 km plane
 dipping 50 degrees to 20 km depth through the three sites; it has the
@@ -443,10 +450,12 @@ From the repository root, with the meshes in `data/nz_alpine/`:
     examples/nz_alpine/run_full_campaign.sh $NR_CPUS alpine_r7 100 3 10000 20 5 20000 \
         "planar_coarse variable_dip_coarse" examples/nz_alpine/abc7_regularity.json
 
-    # the analyses of the intercomparison for any set of cases, and a catalog export
-    python3 examples/nz_alpine/intercomparison_figures.py out/planar \
-        reference alpine_full/posterior_planar_coarse:v0000 ... --title "stochseis, planar geometry"
-    python3 examples/nz_alpine/export_catalog.py export/ alpine_sets/A_clock/cat_v0002_s1.npz --patch-slip
+    # all intercomparison figures: poster rows (reference model, planar and non-planar, pooled and
+    # one realization), control figures, and with "yes" the catalog export (into results/intercomparison)
+    examples/nz_alpine/make_intercomparison_figures.sh alpine_r7 alpine_sets examples/nz_alpine/results/intercomparison yes
+
+    # the same analyses for any other choice of cases
+    python3 examples/nz_alpine/intercomparison_figures.py out/prefix label dir[:vNNNN[_sS]] ... --title "..."
 
     # quick end-to-end checks (minutes)
     examples/nz_alpine/run_realization_sets.sh 1 alpine_sets_smoke 2 3000 A_clock
@@ -467,7 +476,8 @@ Scripts:
   recurrence), `nz_page.py` (page 2: site records in record-length
   windows, rupture patterns and sizes), `site_analysis.py` (page 3:
   intercomparison panels), `intercomparison_figures.py` (the analyses
-  of the intercomparison with its conventions), `export_catalog.py`
+  of the intercomparison with its conventions; all of them at once with
+  `make_intercomparison_figures.sh`), `export_catalog.py`
   (plain tables for exchange), `record_match.py` (page 4: matching records
   of the observed length), `spectrum_figures.py` (cases side by side);
 * synthesis: `control_summary.py`, `predictions.py`,

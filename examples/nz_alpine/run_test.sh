@@ -15,9 +15,8 @@
 #      over rounds 5 to 7 (parameter_effects.py);
 #   5. the site and seismicity panels of contrasting cases (site_analysis.py),
 #      in the layout used for the physics-based models of the intercomparison;
-#   6. the analyses of the intercomparison with its conventions (site
-#      magnitudes, rupture extent, passing ratios, site intervals and
-#      displacements, conditional probabilities; intercomparison_figures.py).
+#   6. the analyses of the intercomparison with its conventions, as rows for
+#      the poster figures and as control figures (make_intercomparison_figures.sh).
 #
 # Results are copied to examples/nz_alpine/results/ (tables and the figures
 # used in the README). Sets A to C are expected in sets_dir already (run
@@ -86,11 +85,6 @@ python3 $here/site_analysis.py "$res/cases/cases_timing" reference "$sets_dir/A_
     soft_clock "$sets_dir/A_clock:v0000" boundaries_10 "$sets_dir/D_boundaries:v0002" --threshold 2
 rm -f "$res"/cases/*_extended.png "$res"/cases/*_table.csv
 
-# the analyses of the intercomparison (poster conventions), variable-dip geometry
-mkdir -p "$res/intercomparison"
-python3 $here/intercomparison_figures.py "$res/intercomparison/variable_dip" \
-    reference "$sets_dir/A_clock:v0002" characteristic "$sets_dir/B_size:v0000" \
-    scale_free "$sets_dir/B_size:v0002" soft_clock "$sets_dir/A_clock:v0000" \
-    boundaries_10 "$sets_dir/D_boundaries:v0002" --title "stochseis, variable-dip geometry"
-rm -f "$res"/intercomparison/*_metrics.csv
+# the analyses of the intercomparison (poster rows and control figures)
+bash $here/make_intercomparison_figures.sh "$r7" "$sets_dir" "$res/intercomparison"
 echo "done: results copied to $res/sets/ and $res/cases/"

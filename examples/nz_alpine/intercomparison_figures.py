@@ -191,8 +191,8 @@ def normal_conditional(mu, sd, tgrid, horizon):
 
 
 def fmt(x):
-    """Plain number: no decimals from 100 on, otherwise two."""
-    return f"{x:.0f}" if abs(x) >= 100 else f"{x:.2f}"
+    """Plain number: no decimals from 10 on, otherwise two."""
+    return f"{x:.0f}" if abs(x) >= 10 else f"{x:.2f}"
 
 
 def pct(v, q):
@@ -240,7 +240,8 @@ def main():
                     ax.set_title(n)
                 if i == nc - 1:
                     ax.set_xlabel(xlabel)
-        fig.suptitle(f"{ttl}{fig_title} ({conv}; all realizations pooled)")
+        pooled = "all realizations pooled" if any(len(runs) > 1 for _, runs in cases) else "one realization per case"
+        fig.suptitle(f"{ttl}{fig_title}\n({conv}; {pooled})", fontsize=10)
         fig.tight_layout()
         fig.savefig(f"{out_prefix}_{fname}.png", dpi=120)
         plt.close(fig)

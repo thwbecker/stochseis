@@ -322,6 +322,9 @@ ratios carry 5 to 95 percent ranges. One addition: the conditional
 probability of the next event at each site given the time since the
 last one.
 
+A note for the organisers of the intercomparison, describing the model,
+the rows, the conventions, the results, the limitations and the exported
+catalogs, is in `results/intercomparison/NOTE_for_organisers.md`.
 `make_intercomparison_figures.sh` makes all of them in one call: the
 rows to insert in the poster figures (stochseis as one code, the
 calibrated reference model on the planar and the non-planar geometry,

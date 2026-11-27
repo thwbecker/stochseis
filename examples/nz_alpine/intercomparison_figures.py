@@ -382,6 +382,7 @@ def main():
             for d, D in combos:
                 tot = np.sum([r["passing"][b][(d, D * 1e3)] for r in runs], axis=0)
                 row[f"pass_{b}_{d}_{D:g}km"] = tot[1] / tot[0] if tot[0] else np.nan
+                row[f"reach_{b}_{d}_{D:g}km"] = int(tot[0])
         rows.append(row)
     keys = list(rows[0])
     with open(out_prefix + "_metrics.csv", "w") as fh:
@@ -394,7 +395,8 @@ def main():
                  f"recorded event within {opt['horizon']:g} yr after {opt['elapsed']:g} yr without one, from the "
                  "pooled intervals ('-': fewer than 5 intervals that long). Site values: median over "
                  "realizations (RI, CV, SED) and median Mw of the recorded events. Passing ratios pooled over "
-                 "realizations; boundaries " + ", ".join(f"{b} at NZTM ({x:.1f}, {y:.1f}) km" for b, (x, y)
+                 "realizations, with the number of ruptures reaching the boundary in brackets; boundaries "
+                 + ", ".join(f"{b} at NZTM ({x:.1f}, {y:.1f}) km" for b, (x, y)
                                                         in opt["boundaries"].items())
                  + f", zone {opt['zone_km']:g} km.\n\n")
         fh.write("| case | " + " | ".join(f"{n} RI / CV / SED / Mw" for n in SITES)
@@ -411,7 +413,8 @@ def main():
                       f"{r['full_length_fraction']:.2f}", f"{r['corupture_central_south']:.2f}",
                       " / ".join(f"{r[n + lkey]:.2f}" for n in SITES),
                       " / ".join("-" if not np.isfinite(r[n + pkey]) else f"{r[n + pkey]:.2f}" for n in SITES)]
-            cells += [f"{r[f'pass_{b}_south_{D:g}km']:.2f} / {r[f'pass_{b}_north_{D:g}km']:.2f}"
+            cells += [" / ".join(f"{r[f'pass_{b}_{d}_{D:g}km']:.2f} ({r[f'reach_{b}_{d}_{D:g}km']})"
+                                 for d in ("south", "north"))
                       for b in bnames for D in opt["pass_km"]]
             fh.write(f"| {r['case']} | " + " | ".join(cells) + " |\n")
         fh.write("| observed | " + " | ".join(

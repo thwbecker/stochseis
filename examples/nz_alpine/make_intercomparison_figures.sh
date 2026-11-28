@@ -24,8 +24,13 @@
 #   2. extra figures: what the stochastic controls do (variable-dip geometry,
 #      reference, scale-free sizes, segment-boundary barriers):
 #        <outdir>/controls_*
-#   3. with export=yes: event tables and slip of one realization per geometry
-#      for the organisers (<outdir>/export/)
+#   3. with export=yes: the data behind the figures for the organisers
+#      (<outdir>/export/: event tables of all realizations of every row and
+#      control case, full slip of the first realization of each row, a README
+#      and read_example.py, which recomputes the statistics from the tables),
+#      and one file to send with the figures, metrics tables, selection.txt,
+#      NOTE_for_organisers.md and the export:
+#        <outdir>/stochseis_intercomparison.tar.gz
 #
 # Each prefix gets _magnitudes.png (poster Fig. 6), _extent.png (Fig. 7),
 # _passing.png (Fig. 8), _intervals.png (Fig. 9), _displacements.png (Fig. 10),
@@ -109,26 +114,64 @@ else
     echo "skipping control figures: realization sets not found in $sets"
 fi
 
-# 3. catalogs for the organisers
+# 3. data for the organisers and a single tar file to send
 if [ "$export_catalogs" = yes ]
 then
     echo "=== export"
-    mkdir -p "$outdir/export/planar" "$outdir/export/non-planar"
-    for pair in "planar:$planar" "non-planar:$nonplanar"
-    do
-        name=${pair%%:*}
-        d=${pair#*:}
-        v=v0000
-        if [ "$name" = planar ] && [ -n "$pv" ]
+    ex=$outdir/export
+    rm -rf "$ex"
+    mkdir -p "$ex"
+    # event tables of all realizations of a row or case; with "full", slip of the first one too
+    export_set() {
+        local name=$1
+        local d=$2
+        local v=$3
+        local files
+        files=$(ls "$d"/cat_${v}_s*.npz 2>/dev/null | sort -V)
+        if [ -z "$files" ]
         then
-            v=$pv
+            echo "no catalogs for $name in $d"
+            return
         fi
-        f=$(ls "$d"/cat_${v}_s*.npz 2>/dev/null | sort -V | head -1)
-        if [ -n "$f" ]
+        mkdir -p "$ex/$name"
+        python3 $here/export_catalog.py "$ex/$name" $files $boundaries > /dev/null || exit 1
+        if [ "$4" = full ]
         then
-            python3 $here/export_catalog.py "$outdir/export/$name" "$f" --patch-slip || exit 1
+            python3 $here/export_catalog.py "$ex/$name" $(echo "$files" | head -1) --patch-slip $boundaries \
+                > /dev/null || exit 1
+        fi
+        echo "$name: $(echo "$files" | wc -w) realizations"
+    }
+    export_set planar "$planar" "${pv-v0000}" full
+    export_set non-planar "$nonplanar" v0000 full
+    if [ -d "$bracket" ]
+    then
+        export_set non-planar_round_5 "$bracket" v0000 full
+    fi
+    export_set controls/reference "$sets/A_clock" v0002
+    export_set controls/scale_free "$sets/B_size" v0002
+    export_set controls/boundaries "$sets/D_boundaries" v0002
+    cp $here/intercomparison_export_README.md "$ex/README.md"
+    cp $here/intercomparison_read_example.py "$ex/read_example.py"
+
+    echo "=== tar file"
+    note=$here/results/intercomparison/NOTE_for_organisers.md
+    stage=$outdir/stochseis_intercomparison
+    rm -rf "$stage"
+    mkdir -p "$stage"
+    cp "$note" "$stage/"
+    for f in "$outdir"/stochseis_*.png "$outdir"/controls_*.png "$outdir"/stochseis_*metrics.* \
+             "$outdir"/controls_metrics.* "$outdir"/selection.txt
+    do
+        if [ -e "$f" ]
+        then
+            cp "$f" "$stage/"
         fi
     done
+    cp -r "$ex" "$stage/export"
+    tar czf "$outdir/stochseis_intercomparison.tar.gz" -C "$outdir" stochseis_intercomparison
+    rm -rf "$stage"
+    echo "wrote $outdir/stochseis_intercomparison.tar.gz ($(du -h "$outdir/stochseis_intercomparison.tar.gz" | cut -f1))"
 fi
 
 echo "done: figures in $outdir (stochseis_*, stochseis_single_*, controls_*)"

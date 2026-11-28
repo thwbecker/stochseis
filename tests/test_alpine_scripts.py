@@ -203,3 +203,23 @@ def test_select_vector(tmp_path):
                           str(tmp_path), "--threshold", "2", "--cv", "0.12", "--tol", "0.01"],
                          capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "v0000"
+
+
+def test_read_example_on_exported_tables(tmp_path):
+    # one realization, 1000 yr; events every 100 yr after the 100 yr burn-in, all through-going
+    cols = ("event,t_yr,Mw,M0_Nm,hypo_x_m,hypo_y_m,hypo_depth_m,hypo_along_strike_km,start_km,end_km,length_km,"
+            "area_km2,mean_slip_m,max_slip_m,parent,slip_central_m,slip_south_m,slip_north_m")
+    lines = [cols]
+    for i, t in enumerate(np.arange(50.0, 1000.0, 100.0)):
+        lines.append(f"{i},{t},7.8,1e21,0,0,10000,100.0,0.0,600.0,600.0,9000,5,8,-1,6.0,5.0,"
+                     f"{0.5 if i % 2 else 3.0}")
+    (tmp_path / "cat_v0000_s1_events.csv").write_text("\n".join(lines) + "\n")
+    (tmp_path / "cat_v0000_s1_info.txt").write_text(
+        "duration_yr 1000.0\nsite_along_strike_km south 150\nsite_along_strike_km central 360\n"
+        "site_along_strike_km north 550\nboundary_along_strike_km A 210.00 (NZTM 1, 2 km)\nparameters:\n"
+        "  duration_yr = 1000.0\n")
+    out = subprocess.run([sys.executable, os.path.join(ROOT, "examples", "nz_alpine", "intercomparison_read_example.py"),
+                          str(tmp_path)], capture_output=True, text=True, check=True).stdout
+    assert "south: 100 / 0.00 / 5.0" in out and "central: 100 / 0.00 / 6.0" in out
+    assert "north: 200 / 0.00 / 3.0" in out            # only every second event has >= 1 m at the north site
+    assert "boundary A: from the south 1.00 (9)" in out  # 9 events after burn-in, all from the south, all pass

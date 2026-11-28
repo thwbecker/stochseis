@@ -332,7 +332,11 @@ regular calibration on the planar geometry, with the vector chosen by
 geometry, plus the broader round-5 calibration as a bracket; with all
 realizations pooled and with one realization per row), the
 effect of the controls (reference, scale-free sizes, segment-boundary
-barriers), and optionally the catalog export.
+barriers), and with `yes` the data behind every figure (event tables of
+all realizations, full slip of one realization per row, a README and
+`read_example.py`, which recomputes the statistics from the tables) and
+one file to send: `stochseis_intercomparison.tar.gz` with the figures,
+metrics tables, the note and the data.
 
 The figures below are a preview: five contrasting cases on a planar
 geometry reconstructed from the paleoseismic sites (a 755 km plane

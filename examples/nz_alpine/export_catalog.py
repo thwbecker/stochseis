@@ -3,13 +3,14 @@
 """Export stochseis catalogs as plain tables for exchange with other models.
 
     python3 examples/nz_alpine/export_catalog.py outdir catalog1.npz [catalog2.npz ...]
-        [--mw-min 7] [--extent-slip 0.1] [--patch-slip]
+        [--mw-min 7] [--extent-slip 0.1] [--patch-slip] [--boundary NAME=x_km,y_km ...]
 
 For each catalog writes, into outdir:
 
   <name>_events.csv   one row per grown rupture with Mw >= mw_min (after no burn-in; the
                       column t_yr allows any cut): event id, time [yr], Mw, M0 [N m],
-                      hypocentre x, y [m NZTM] and depth [m], along-strike start and end of
+                      hypocentre x, y [m NZTM], depth [m] and along-strike position [km from
+                      the southern end], along-strike start and end of
                       the patches with slip >= extent_slip [km from the southern end],
                       rupture length [km], area [km^2], mean and maximum slip [m],
                       triggering parent (-1: background), and slip [m] on the surface patch
@@ -18,7 +19,9 @@ For each catalog writes, into outdir:
                       position [km], area [m^2], long-term slip rate [mm/yr]
   <name>_slip.csv     (with --patch-slip) event id, patch id, slip [m] for every slipping patch
                       of the exported events
-  <name>_info.txt     geometry, duration, parameters, and the definitions above
+  <name>_info.txt     geometry, duration, the along-strike positions of the sites and of the
+                      boundaries (default A: Jacksons, B: Springs Junction), parameters, and the
+                      definitions above
 
 Slip is given on the stochseis patch grid (1 or 2 km squares resampled
 from the provided meshes), not on the original mesh triangles; the patch
@@ -42,7 +45,8 @@ SEC_PER_YR = 365.25 * 86400.0
 
 
 def parse(argv):
-    opt = dict(mw_min=7.0, extent_slip=0.1, patch_slip=False)
+    opt = dict(mw_min=7.0, extent_slip=0.1, patch_slip=False,
+               boundaries={"A": (1256.296, 5112.205), "B": (1535.290, 5310.465)})
     rest = []
     k = 1
     while k < len(argv):
@@ -53,6 +57,12 @@ def parse(argv):
         elif a == "--patch-slip":
             opt["patch_slip"] = True
             k += 1
+        elif a == "--boundary":
+            name, xy = argv[k + 1].split("=")
+            if not opt.get("_user_boundaries"):
+                opt["boundaries"], opt["_user_boundaries"] = {}, True
+            opt["boundaries"][name] = tuple(float(v) for v in xy.split(","))
+            k += 2
         else:
             rest.append(a)
             k += 1
@@ -78,15 +88,18 @@ def export(path, outdir, opt, sites):
         lookup = dict(zip(idx.tolist(), val.tolist()))
         h = ev["nuc"][e]
         s0, s1 = (f.s[ext].min() - s_min) / 1e3, (f.s[ext].max() - s_min) / 1e3
-        row = [e, ev["t"][e], ev["mag"][e], ev["m0"][e], f.x[h], f.y[h], f.depth[h], s0, s1, s1 - s0,
+        row = [e, ev["t"][e], ev["mag"][e], ev["m0"][e], f.x[h], f.y[h], f.depth[h], (f.s[h] - s_min) / 1e3, s0, s1,
+               s1 - s0,
                ev["area"][e] / 1e6, ev["dmean"][e], ev["dmax"][e], ev["parent"][e]]
         row += [lookup.get(spatch[s["name"]], 0.0) for s in sites]
         ev_rows.append(row)
         if opt["patch_slip"]:
             slip_rows += [(e, i, v) for i, v in zip(idx.tolist(), val.tolist())]
-    cols = ["event", "t_yr", "Mw", "M0_Nm", "hypo_x_m", "hypo_y_m", "hypo_depth_m", "start_km", "end_km",
+    cols = ["event", "t_yr", "Mw", "M0_Nm", "hypo_x_m", "hypo_y_m", "hypo_depth_m", "hypo_along_strike_km",
+            "start_km", "end_km",
             "length_km", "area_km2", "mean_slip_m", "max_slip_m", "parent"] + [f"slip_{s['name']}_m" for s in sites]
-    fmt = ["%d", "%.3f", "%.3f", "%.4e", "%.1f", "%.1f", "%.1f", "%.2f", "%.2f", "%.2f", "%.2f", "%.3f", "%.3f",
+    fmt = ["%d", "%.3f", "%.3f", "%.4e", "%.1f", "%.1f", "%.1f", "%.2f", "%.2f", "%.2f", "%.2f", "%.2f", "%.3f",
+           "%.3f",
            "%d"] + ["%.3f"] * len(sites)
     np.savetxt(os.path.join(outdir, f"{name}_events.csv"), np.array(ev_rows, float).reshape(-1, len(cols)),
                delimiter=",", header=",".join(cols), comments="", fmt=fmt)
@@ -110,6 +123,12 @@ def export(path, outdir, opt, sites):
         fh.write(f"rupture extent: patches with slip >= {opt['extent_slip']:g} m; hypocentre: nucleation patch; "
                  "site slip: surface patch nearest each site\n")
         fh.write("sites: " + ", ".join(f"{s['name']} (patch {spatch[s['name']]})" for s in sites) + "\n")
+        for s in sites:
+            fh.write(f"site_along_strike_km {s['name']} {(f.s[spatch[s['name']]] - s_min) / 1e3:.2f}\n")
+        for b, (x, y) in opt["boundaries"].items():
+            ib = site_patch(f, x * 1e3, y * 1e3)[0]
+            fh.write(f"boundary_along_strike_km {b} {(f.s[ib] - s_min) / 1e3:.2f} (NZTM {x:.1f}, {y:.1f} km)\n")
+        fh.write(f"duration_yr {cat.duration:.1f}\n")
         fh.write("parameters:\n")
         for k2, v in sorted(vars(p).items()):
             fh.write(f"  {k2} = {v}\n")

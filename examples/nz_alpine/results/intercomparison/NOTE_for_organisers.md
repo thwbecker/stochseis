@@ -43,9 +43,11 @@ behaviour it cannot reproduce is where the simulators show something.
     preference of nucleation for high deficit);
   * *planar*: from the same calibration, the vector with the lowest
     misfit among those whose central-site CV is within 0.05 of the
-    observed 0.23 (the best-ranked planar vector is more regular than the
-    records, central CV about 0.15); the choice is recorded in
-    `selection.txt`;
+    observed 0.23; the choice is recorded in `selection.txt`. The planar
+    geometry gives more regular records than the non-planar one for this
+    model class: the selected vector, which also has the lowest misfit of
+    all planar vectors, still has a central CV of 0.19 and a south CV of
+    0.14;
   * *non-planar, round 5*: the best vector of a broader calibration that
     does not favour regularity (closer to Gutenberg-Richter statistics, Bath
     gap about 1.4, site CVs about 0.35 at both the south and central
@@ -92,39 +94,44 @@ reference.
 
 ## 4. Results (all realizations; one-realization values in `stochseis_single_metrics.md`)
 
-The non-planar column is final; the planar and round-5 columns are to
-be completed from `stochseis_metrics.md` of the current figures (marked
-TBD).
-
 | | planar | non-planar | non-planar, round 5 | observed |
 |---|---|---|---|---|
-| RI / CV / SED, south | TBD | 264 yr / 0.24 / 7.0 m | TBD | 268 yr / 0.40 / 7.5 m |
-| RI / CV / SED, central | TBD | 270 yr / 0.23 / 7.1 m | TBD | 249 yr / 0.23 / 7.1 m |
-| RI / CV / SED, north | TBD | 407 yr / 0.32 / 4.0 m | TBD | 413 yr / 0.25 / 4.0 m |
-| median Mw of events recorded at the sites | TBD | 8.24 to 8.26 | TBD | |
-| Mw > 7 events per 10,000 yr | TBD | 56 | TBD | |
-| median rupture length (Mw > 7) | TBD | 537 km | TBD | |
-| central-site events also rupturing the south site | TBD | 0.97 | TBD | |
-| passing at A, from the south / north (35 km) | TBD | 0.98 / 0.95 | TBD | |
-| passing at B, from the south / north (35 km) | TBD | 0.53 / 0.50 | TBD | |
-| P(event within 50 yr) after 309 yr, south / central / north | TBD | 0.96 / 0.97 / 0.25 | TBD | |
+| RI / CV / SED, south | 263 yr / 0.14 / 7.1 m | 264 yr / 0.24 / 7.0 m | 268 yr / 0.41 / 6.9 m | 268 yr / 0.40 / 7.5 m |
+| RI / CV / SED, central | 257 yr / 0.19 / 6.9 m | 270 yr / 0.23 / 7.1 m | 281 yr / 0.42 / 7.0 m | 249 yr / 0.23 / 7.1 m |
+| RI / CV / SED, north | 479 yr / 0.33 / 4.4 m | 407 yr / 0.32 / 4.0 m | 418 yr / 0.36 / 3.9 m | 413 yr / 0.25 / 4.0 m |
+| median Mw of events recorded at the sites | 8.27 to 8.29 | 8.24 to 8.26 | 8.24 to 8.28 | |
+| Mw > 7 events per 10,000 yr | 41 | 56 | 94 | |
+| median rupture length (Mw > 7) | 544 km | 537 km | 40 km | |
+| central-site events also rupturing the south site | 0.99 | 0.97 | 0.89 | |
+| passing at A, from the south / north (35 km; ruptures reaching) | 0.99 (175) / 0.99 (171) | 0.98 (191) / 0.95 (154) | 0.86 (154) / 0.88 (199) | |
+| passing at B, from the south / north (35 km; ruptures reaching) | 0.41 (288) / 0.88 (16) | 0.53 (301) / 0.50 (4) | 0.62 (275) / 0.77 (22) | |
+| intervals longer than 309 yr, south / central / north | 0.01 / 0.01 / 0.74 | 0.22 / 0.22 / 0.71 | 0.36 / 0.39 / 0.75 | |
+| P(event within 50 yr) after 309 yr, south / central / north | - / 0.80 / 0.04 | 0.96 / 0.97 / 0.25 | 0.43 / 0.34 / 0.23 | |
+
+'-': fewer than 5 intervals that long.
 
 * RI and SED match by construction. CV is not imposed site by site; the
   non-planar model matches the central record (0.23) and is more regular
   than the south record (0.24 against 0.40), as is every model we have
   tested: in our ensembles the south and central sites share nearly all
   large ruptures, which makes their records equally regular. The round-5
-  row shows the other side of this trade-off.
+  row shows the other side of this trade-off: it matches the south
+  record (CV 0.41) and is too irregular at the central site (0.42). It
+  also produces many partial ruptures (median length of Mw > 7 events
+  40 km, against about 540 km in the other rows), although the events
+  recorded at the sites are still mostly long ruptures of Mw 8.2 to 8.3.
 * The events recorded at the sites are almost all long, through-going
   ruptures of Mw 8.2 to 8.3. Boundary A stops almost nothing; boundary B
-  stops about half of the ruptures arriving from the south (0.53). Few
-  ruptures reach B from the north (see the counts in the passing figure
-  and the metrics), so those ratios are poorly constrained; in a single
-  18,000 yr realization there may be none.
-* The calibrated model is strongly time-predictable: at the south and
-  central sites only 22 percent of intervals exceed 309 yr (the time
-  since 1717), and the conditional probability of an event in the next
-  50 yr after 309 yr is 0.96 to 0.97. Models with the same mean RI can
+  stops 40 to 60 percent of the ruptures arriving from the south. Few
+  ruptures reach B from the north (4 to 22 in 90,000 yr), so those ratios
+  are poorly constrained.
+* The probability of an event in the next 50 yr after 309 yr without
+  one (the time since 1717) separates the rows more than any other
+  statistic: 0.96 to 0.97 at the south and central sites for the regular
+  non-planar model, 0.34 to 0.43 for the round-5 model; for the planar
+  model, almost no interval at the south site is that long. Models with
+  the same mean recurrence interval differ strongly in this
+  hazard-relevant quantity. Models with the same mean RI can
   differ strongly here.
 * Controls (non-planar): with scale-free sizes, ruptures are short
   (median 36 km), Mw > 7 events four times as frequent, sites irregular
@@ -148,18 +155,17 @@ TBD).
   consistent with the constraints (in the repository) spans a range
   around it, for example site CVs of about 0.18 to 0.35.
 
-## 6. Exported catalogs (`export/`)
+## 6. Data (`export/`)
 
-Per catalog: `*_events.csv`, one row per Mw >= 7 rupture: event id,
-time [yr], Mw, M0 [N m], hypocentre x, y [m, NZTM] and depth [m],
-along-strike start and end of the patches with slip >= 0.1 m [km from
-the southern end], length [km], area [km^2], mean and maximum slip [m],
-ETAS parent (-1: background event), slip [m] at the south, central and
-north sites. `*_patches.csv`: patch id, x, y, depth [m], along-strike and
-down-dip position [km], area [m^2], slip rate [mm/yr]. `*_slip.csv`:
-event id, patch id, slip [m] for every slipping patch of the exported
-events. `*_info.txt`: geometry, duration, definitions and all model
-parameters. No burn-in has been removed in the export.
+The data behind every figure: for each row and each control case, the
+event tables of all realizations (every Mw >= 7 rupture with time,
+magnitude, hypocentre, along-strike extent, slip at the three sites), and
+for each row the full slip distributions of the first realization with
+the patch geometry. `export/README.md` describes the files and the
+conventions; `export/read_example.py` (numpy only) recomputes the site
+statistics and passing ratios of the tables above from the exported
+files, e.g. `python3 export/read_example.py export/non-planar`. The
+burn-in (first 10 percent of each run) is not removed in the export.
 
 ## 7. Suggested comparison
 

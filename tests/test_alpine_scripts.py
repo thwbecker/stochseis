@@ -242,3 +242,18 @@ def test_rerun_on_geometry(tmp_path):
     assert v["nucleation_exponent"] == 7.5 and v["hazard_max_area_km2"] == 321.0 and "seed" not in v
     assert s["seeds"] == [7, 8, 9] and s["design"] == "list"
     assert (tmp_path / "rows_cases.txt").read_text().split() == ["dip_transition", "v0000"]
+
+
+def test_fmd_comparison(tmp_path):
+    from stochseis import Params, Simulation
+    d = tmp_path / "controls"
+    d.mkdir()
+    for i, area in enumerate((488.0, 2000.0)):
+        cat = Simulation(Params(duration_yr=100, mag_min=4.5, seed=1, fault_length_km=40, fault_width_km=10,
+                                hazard_max_area_km2=area)).run()
+        cat.save(str(d / f"cat_v{i:04d}_s1.npz"))
+    (tmp_path / "controls.json").write_text(json.dumps({"case_names": ["reference", "scale_free"]}))
+    out = tmp_path / "fmd.png"
+    subprocess.run([sys.executable, os.path.join(ROOT, "examples", "nz_alpine", "fmd_comparison.py"), str(out),
+                    "planar", str(d), "--cases", "v0000,v0001"], check=True, capture_output=True)
+    assert out.exists() and out.stat().st_size > 10000

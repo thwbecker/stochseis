@@ -468,6 +468,8 @@ From the repository root, with the meshes in `data/nz_alpine/`:
     # the intercomparison package: models on the dip-transition mesh (about 2 to 3 core-hours), then
     # poster rows, control figures, data, note and tar file (into results/intercomparison)
     examples/nz_alpine/run_dip_transition.sh $NR_CPUS alpine_dip_transition
+    # the control cases on the planar mesh as well, for the frequency-magnitude comparison (about 1 core-hour)
+    examples/nz_alpine/run_on_geometry.sh $NR_CPUS alpine_planar data/nz_alpine/alpine_planar_1km_26Jan.stl 40 controls
     examples/nz_alpine/make_intercomparison_figures.sh alpine_r7 alpine_sets examples/nz_alpine/results/intercomparison yes
 
     # the same analyses for any other choice of cases
@@ -494,8 +496,10 @@ Scripts:
   intercomparison panels), `intercomparison_figures.py` (the analyses
   of the intercomparison with its conventions; all of them at once with
   `make_intercomparison_figures.sh`; `select_vector.py` picks a posterior
-  vector by site CV; `run_dip_transition.sh` and `rerun_on_geometry.py`
-  rerun models on another geometry), `export_catalog.py`
+  vector by site CV; `run_on_geometry.sh`, `run_dip_transition.sh` and
+  `rerun_on_geometry.py` rerun models on another geometry;
+  `fmd_comparison.py` compares frequency-magnitude distributions of cases
+  across geometries), `export_catalog.py`
   (plain tables for exchange), `record_match.py` (page 4: matching records
   of the observed length), `spectrum_figures.py` (cases side by side);
 * synthesis: `control_summary.py`, `predictions.py`,

@@ -33,8 +33,13 @@
 # fig10_<set>_displacements.png, and extra_<set>_conditional.png (not on the poster);
 # numbers in <set>_metrics.md / .csv.
 #
-# usage: examples/nz_alpine/make_intercomparison_figures.sh [r7_dir] [sets_dir] [outdir] [export] [boundaries] [r5_dir] [dip_dir]
-# defaults: alpine_r7 alpine_sets examples/nz_alpine/results/intercomparison no "" alpine_full alpine_dip_transition
+#   4. if the control cases have been run on the planar geometry as well
+#      (run_on_geometry.sh ... <planar_dir> <planar mesh> 40 controls), the
+#      frequency-magnitude distributions of the three cases on both geometries:
+#        <outdir>/extra_controls_fmd.png   (dip transition only if planar is missing)
+#
+# usage: examples/nz_alpine/make_intercomparison_figures.sh [r7_dir] [sets_dir] [outdir] [export] [boundaries] [r5_dir] [dip_dir] [planar_dir]
+# defaults: alpine_r7 alpine_sets examples/nz_alpine/results/intercomparison no "" alpine_full alpine_dip_transition alpine_planar
 #
 # boundaries: optional, e.g. "--boundary A=1256.3,5112.2 --boundary B=1535.3,5310.5"
 # (NZTM km); default: segment ends at Jacksons and Springs Junction.
@@ -46,6 +51,7 @@ export_catalogs=${4-no}
 boundaries=${5-""}
 r5=${6-alpine_full}
 dip=${7-alpine_dip_transition}
+planar_runs=${8-alpine_planar}
 
 here=examples/nz_alpine
 fig=$here/intercomparison_figures.py
@@ -140,6 +146,22 @@ then
     echo "=== effect of the controls"
     python3 $fig "$outdir/controls" $cases \
         --title "stochseis: size rule and segment-boundary barriers ($geo geometry)" $boundaries || exit 1
+fi
+
+# frequency-magnitude distributions of the control cases, one panel per geometry
+fmd_pairs=""
+if [ -d "$planar_runs/controls" ]
+then
+    fmd_pairs="planar $planar_runs/controls"
+fi
+if [ -d "$dip/controls" ]
+then
+    fmd_pairs="$fmd_pairs dip_transition $dip/controls"
+fi
+if [ -n "$fmd_pairs" ]
+then
+    echo "=== frequency-magnitude distributions of the control cases"
+    python3 $here/fmd_comparison.py "$outdir/extra_controls_fmd.png" $fmd_pairs || exit 1
 fi
 
 # 3. the package for the organisers

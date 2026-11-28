@@ -94,6 +94,7 @@ poster:
 | `fig9_*_intervals.png` | Fig. 9: inter-event times at each site against the paleoseismic RI |
 | `fig10_*_displacements.png` | Fig. 10: single-event displacements at each site against the paleoseismic SED |
 | `extra_*_conditional.png` | (additional) probability of the next event within 50 yr given the time since the last one |
+| `extra_controls_fmd.png` | (additional) frequency-magnitude distributions of the three control cases, planar and dip-transition geometry |
 | `*_metrics.md` | all numbers below |
 
 The `*` is `stochseis` (rows, all realizations), `stochseis_single`

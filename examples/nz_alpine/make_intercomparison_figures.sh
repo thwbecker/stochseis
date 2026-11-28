@@ -24,12 +24,12 @@
 #   2. extra figures: what the stochastic controls do (variable-dip geometry,
 #      reference, scale-free sizes, segment-boundary barriers):
 #        <outdir>/controls_*
-#   3. with export=yes: the data behind the figures for the organisers
-#      (<outdir>/export/: event tables of all realizations of every row and
-#      control case, full slip of the first realization of each row, a README
-#      and read_example.py, which recomputes the statistics from the tables),
-#      and one file to send with the figures, metrics tables, selection.txt,
-#      NOTE_for_organisers.md and the export:
+#   3. with export=yes: the complete package for the organisers in
+#      <outdir>/export/: NOTE_for_organisers.md, figures/ (all figures, metrics
+#      tables, selection.txt), one directory of data per row and control case
+#      (event tables of all realizations, full slip of the first realization of
+#      each row), README.md and read_example.py (recomputes the statistics from
+#      the tables); and the same folder as one file to send:
 #        <outdir>/stochseis_intercomparison.tar.gz
 #
 # Each prefix gets _magnitudes.png (poster Fig. 6), _extent.png (Fig. 7),
@@ -154,21 +154,20 @@ then
     cp $here/intercomparison_export_README.md "$ex/README.md"
     cp $here/intercomparison_read_example.py "$ex/read_example.py"
 
-    echo "=== tar file"
-    note=$here/results/intercomparison/NOTE_for_organisers.md
-    stage=$outdir/stochseis_intercomparison
-    rm -rf "$stage"
-    mkdir -p "$stage"
-    cp "$note" "$stage/"
+    echo "=== figures and note into export, tar file"
+    mkdir -p "$ex/figures"
     for f in "$outdir"/stochseis_*.png "$outdir"/controls_*.png "$outdir"/stochseis_*metrics.* \
              "$outdir"/controls_metrics.* "$outdir"/selection.txt
     do
         if [ -e "$f" ]
         then
-            cp "$f" "$stage/"
+            cp "$f" "$ex/figures/"
         fi
     done
-    cp -r "$ex" "$stage/export"
+    cp $here/results/intercomparison/NOTE_for_organisers.md "$ex/"
+    stage=$outdir/stochseis_intercomparison
+    rm -rf "$stage"
+    cp -r "$ex" "$stage"
     tar czf "$outdir/stochseis_intercomparison.tar.gz" -C "$outdir" stochseis_intercomparison
     rm -rf "$stage"
     echo "wrote $outdir/stochseis_intercomparison.tar.gz ($(du -h "$outdir/stochseis_intercomparison.tar.gz" | cut -f1))"

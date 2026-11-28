@@ -1,20 +1,22 @@
 # stochseis catalogs for the Alpine Fault intercomparison
 
-Exported from the stochseis catalogs behind the figures in this
-package (see `NOTE_for_organisers.md`). Code: https://github.com/thwbecker/stochseis
+The data behind the figures in `figures/` (explained in
+`NOTE_for_organisers.md`). Code: https://github.com/thwbecker/stochseis
 (GNU GPL v3 or later).
 
 ## Layout
 
-    export/
-      planar/                 the planar row (one directory per row or case)
-      non-planar/
-      non-planar_round_5/
-      controls/reference/     cases of the control figures (event tables only)
-      controls/scale_free/
-      controls/boundaries/
-      read_example.py         recomputes the site statistics and passing ratios
-      README.md               this file
+    NOTE_for_organisers.md  what the model is, the rows, conventions, results, limitations
+    README.md               this file
+    figures/                all figures (*.png), metrics tables (*_metrics.md, .csv),
+                            selection.txt (which calibration vector each row uses)
+    planar/                 data of the planar row (one directory per row or case)
+    non-planar/
+    non-planar_round_5/
+    controls/reference/     data of the cases of the control figures (event tables only)
+    controls/scale_free/
+    controls/boundaries/
+    read_example.py         recomputes the site statistics and passing ratios
 
 Each directory holds one set of files per realization (`cat_vNNNN_sS`,
 vector NNNN of the calibration, seed S); the figures pool all
@@ -49,9 +51,9 @@ The conventions of the figures: discard the first 10 percent of each run
 `slip_<site>_m` >= 1 m (no merging of close events); boundary passing as
 described in `NOTE_for_organisers.md` (section 2). `read_example.py`
 applies them and prints the site recurrence statistics and passing
-ratios, which equal the `*_metrics.md` tables:
+ratios, which equal the tables in `figures/*_metrics.md`:
 
-    python3 export/read_example.py export/non-planar
+    python3 read_example.py non-planar
 
 The magnitudes, rupture extents, hypocentres, intervals and displacements
 in the figures all come from the event tables.

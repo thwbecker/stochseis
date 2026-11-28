@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Read exported stochseis catalogs and recompute the intercomparison statistics.
 
-    python3 read_example.py export/planar [--mw-min 7] [--site-slip 1] [--pass-km 35]
+    python3 read_example.py planar [--mw-min 7] [--site-slip 1] [--pass-km 35]
 
 Needs only numpy. For every <name>_events.csv in the directory (one per
 realization) it applies the conventions of the intercomparison figures:

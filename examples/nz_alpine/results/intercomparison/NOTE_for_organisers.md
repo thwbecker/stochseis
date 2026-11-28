@@ -72,7 +72,7 @@ behaviour it cannot reproduce is where the simulators show something.
   extends 35 or 70 km beyond. Please tell us if your definitions differ;
   the figures can be redrawn in minutes.
 
-## 3. Figures
+## 3. Figures (`figures/`)
 
 Rows to insert in the intercomparison figures (`stochseis_*`: all
 realizations; `stochseis_single_*`: one realization):
@@ -155,16 +155,17 @@ reference.
   consistent with the constraints (in the repository) spans a range
   around it, for example site CVs of about 0.18 to 0.35.
 
-## 6. Data (`export/`)
+## 6. Data
 
 The data behind every figure: for each row and each control case, the
 event tables of all realizations (every Mw >= 7 rupture with time,
 magnitude, hypocentre, along-strike extent, slip at the three sites), and
 for each row the full slip distributions of the first realization with
-the patch geometry. `export/README.md` describes the files and the
-conventions; `export/read_example.py` (numpy only) recomputes the site
-statistics and passing ratios of the tables above from the exported
-files, e.g. `python3 export/read_example.py export/non-planar`. The
+the patch geometry, in one directory per row (`planar/`, `non-planar/`,
+`non-planar_round_5/`) and per control case (`controls/`). `README.md`
+describes the files and the conventions; `read_example.py` (numpy only)
+recomputes the site statistics and passing ratios of the tables above
+from the exported files, e.g. `python3 read_example.py non-planar`. The
 burn-in (first 10 percent of each run) is not removed in the export.
 
 ## 7. Suggested comparison

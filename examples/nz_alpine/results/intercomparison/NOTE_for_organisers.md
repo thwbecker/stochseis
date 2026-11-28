@@ -40,9 +40,11 @@ behaviour it cannot reproduce is where the simulators show something.
   vectors per geometry, the best 20 rerun as posterior ensembles. The
   calibration was run on the planar mesh and on a variable-dip mesh with
   the same segment dips as the dip-transition mesh; the dip-transition
-  rows use the parameters calibrated on the variable-dip mesh unchanged
-  (in our tests, site and event statistics on the variable-dip and the
-  dip-transition meshes agreed within sampling error).
+  rows use the parameters calibrated on the variable-dip mesh unchanged.
+  The geometry change makes no difference beyond sampling: the reference
+  model gives site CVs of 0.21 at the south and central sites on both
+  meshes (50 realizations on the variable-dip mesh, 20 on the
+  dip-transition mesh), with the same recurrence intervals within 5 yr.
 * **Rows:**
   * *dip transition*: the best-ranked vector of a calibration that favours
     regular site records (stress drop 9.8 MPa, b = 1.07, ETAS branching
@@ -50,11 +52,10 @@ behaviour it cannot reproduce is where the simulators show something.
     preference of nucleation for high deficit);
   * *planar*: from the same calibration, the vector with the lowest
     misfit among those whose central-site CV is within 0.05 of the
-    observed 0.23; the choice is recorded in `selection.txt`. The planar
-    geometry gives more regular records than the non-planar one for this
-    model class: the selected vector, which also has the lowest misfit of
-    all planar vectors, still has a central CV of 0.19 and a south CV of
-    0.14;
+    observed 0.23; the choice is recorded in `selection.txt`. The
+    selected vector, which also has the lowest misfit of all planar
+    vectors, has a central CV of 0.19, close to the dip-transition model
+    (0.18), but a more regular south site (0.14 against 0.22);
   * *dip transition, round 5*: the best vector of a broader calibration that
     does not favour regularity (closer to Gutenberg-Richter statistics, Bath
     gap about 1.4, site CVs about 0.35 at both the south and central
@@ -100,28 +101,60 @@ controls do: scale-free rupture sizes (ruptures stop at random at all
 sizes) and barriers at the segment boundaries, against the calibrated
 reference.
 
-## 4. Results (all realizations; one-realization values in `stochseis_single_metrics.md`)
-
-To be completed from `stochseis_metrics.md` once the dip-transition runs
-are done (TBD).
+## 4. Results (all realizations; one-realization values in `figures/stochseis_single_metrics.md`)
 
 | | planar | dip transition | dip transition, round 5 | observed |
 |---|---|---|---|---|
-| RI / CV / SED, south | 263 yr / 0.14 / 7.1 m | TBD | TBD | 268 yr / 0.40 / 7.5 m |
-| RI / CV / SED, central | 257 yr / 0.19 / 6.9 m | TBD | TBD | 249 yr / 0.23 / 7.1 m |
-| RI / CV / SED, north | 479 yr / 0.33 / 4.4 m | TBD | TBD | 413 yr / 0.25 / 4.0 m |
-| median Mw of events recorded at the sites | 8.27 to 8.29 | TBD | TBD | |
-| Mw > 7 events per 10,000 yr | 41 | TBD | TBD | |
-| median rupture length (Mw > 7) | 544 km | TBD | TBD | |
-| central-site events also rupturing the south site | 0.99 | TBD | TBD | |
-| passing at A, from the south / north (35 km; ruptures reaching) | 0.99 (175) / 0.99 (171) | TBD | TBD | |
-| passing at B, from the south / north (35 km; ruptures reaching) | 0.41 (288) / 0.88 (16) | TBD | TBD | |
-| intervals longer than 309 yr, south / central / north | 0.01 / 0.01 / 0.74 | TBD | TBD | |
-| P(event within 50 yr) after 309 yr, south / central / north | - / 0.80 / 0.04 | TBD | TBD | |
+| RI / CV / SED, south | 263 yr / 0.14 / 7.1 m | 265 yr / 0.22 / 7.0 m | 288 yr / 0.35 / 7.3 m | 268 yr / 0.40 / 7.5 m |
+| RI / CV / SED, central | 257 yr / 0.19 / 6.9 m | 269 yr / 0.18 / 7.0 m | 288 yr / 0.35 / 7.2 m | 249 yr / 0.23 / 7.1 m |
+| RI / CV / SED, north | 479 yr / 0.33 / 4.4 m | 445 yr / 0.32 / 4.2 m | 397 yr / 0.34 / 3.7 m | 413 yr / 0.25 / 4.0 m |
+| median Mw of events recorded at the sites | 8.27 to 8.29 | 8.24 to 8.25 | 8.24 to 8.27 | |
+| Mw > 7 events per 10,000 yr | 41 | 53 | 95 | |
+| median rupture length (Mw > 7) | 544 km | 552 km | 40 km | |
+| central-site events also rupturing the south site | 0.99 | 0.99 | 0.91 | |
+| passing at A, from the south / north (35 km; ruptures reaching) | 0.99 (175) / 0.99 (171) | 0.97 (189) / 0.97 (154) | 0.83 (160) / 0.87 (198) | |
+| passing at B, from the south / north (35 km; ruptures reaching) | 0.41 (288) / 0.88 (16) | 0.61 (308) / 0.80 (5) | 0.65 (280) / 0.83 (23) | |
+| intervals longer than 309 yr, south / central / north | 0.01 / 0.01 / 0.74 | 0.21 / 0.22 / 0.77 | 0.41 / 0.41 / 0.75 | |
+| P(event within 50 yr) after 309 yr, south / central / north | - / 0.80 / 0.04 | 0.99 / 0.99 / 0.24 | 0.42 / 0.39 / 0.22 | |
 
-'-': fewer than 5 intervals that long.
+'-': fewer than 5 intervals that long. Pooled over 5 realizations of
+18,000 yr after burn-in (90,000 yr per row).
 
-Observations: TBD.
+* **Paleoseismic fit.** RI and SED match by construction. CV is not
+  imposed site by site. The regular rows (planar, dip transition) are
+  close to the central record (CV 0.18 to 0.19 against 0.23) and more
+  regular than the south record (0.14 to 0.22 against 0.40); the round-5
+  row is the reverse (0.35 at both sites). In every model we tested, the
+  south and central sites share nearly all large ruptures (0.91 to 0.99
+  of central-site events also rupture the south site), which makes their
+  records equally regular; the stochastic model can match one of the two
+  records but not both.
+* **Ruptures.** The events recorded at the sites are almost all long,
+  through-going ruptures of Mw 8.2 to 8.3 (median length about 550 km in
+  the regular rows). The round-5 row adds many partial ruptures (median
+  length of Mw > 7 events 40 km, almost twice the rate of Mw > 7 events), but
+  the events recorded at the sites are still mostly the long ones.
+* **Boundaries.** Boundary A stops almost no ruptures in the regular rows
+  (0.97 to 0.99 pass) and about 15 percent in the round-5 row. Boundary
+  B stops 35 to 60 percent of the ruptures arriving from the south. Few
+  ruptures reach B from the north (5 to 23 in 90,000 yr, none in one of
+  the single 18,000 yr realizations), so those ratios are not
+  constrained.
+* **Conditional probability.** The probability of an event in the next
+  50 yr after 309 yr without one (the time since 1717) separates the rows
+  most: 0.99 at the south and central sites for the regular
+  dip-transition model, 0.39 to 0.42 for the round-5 model; in the planar
+  model almost no interval at the south site is that long. Models with
+  the same mean recurrence interval differ strongly in this
+  hazard-relevant quantity.
+* **Controls** (dip transition, 20 realizations each). With scale-free
+  sizes, Mw > 7 ruptures are short (median 36 km) and four times as
+  frequent, sites are irregular (CV 0.41 to 0.42), and boundary A passes
+  about 60 percent. With barriers at the segment boundaries, ruptures are
+  bounded by segments (none spans the fault), the south and central sites
+  decouple (0.22 shared) but both become irregular (0.36 and 0.34), the
+  north site is rarely reached by Mw > 7 ruptures with 1 m of slip (RI
+  about 1,900 yr), and passing at A from the south falls to 0.16.
 
 ## 5. Limitations
 

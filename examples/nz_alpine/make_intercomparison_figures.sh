@@ -27,9 +27,11 @@
 #      read_example.py) and the same folder as one file to send:
 #        <outdir>/stochseis_intercomparison.tar.gz
 #
-# Each prefix gets _magnitudes.png (poster Fig. 6), _extent.png (Fig. 7),
-# _passing.png (Fig. 8), _intervals.png (Fig. 9), _displacements.png (Fig. 10),
-# _conditional.png and _metrics.md / .csv.
+# Figure files are numbered as on the intercomparison poster, followed by the row set
+# (stochseis, stochseis_single, controls) and the content: fig6_<set>_magnitudes.png,
+# fig7_<set>_extent.png, fig8_<set>_passing.png, fig9_<set>_intervals.png,
+# fig10_<set>_displacements.png, and extra_<set>_conditional.png (not on the poster);
+# numbers in <set>_metrics.md / .csv.
 #
 # usage: examples/nz_alpine/make_intercomparison_figures.sh [r7_dir] [sets_dir] [outdir] [export] [boundaries] [r5_dir] [dip_dir]
 # defaults: alpine_r7 alpine_sets examples/nz_alpine/results/intercomparison no "" alpine_full alpine_dip_transition
@@ -48,6 +50,14 @@ dip=${7-alpine_dip_transition}
 here=examples/nz_alpine
 fig=$here/intercomparison_figures.py
 mkdir -p "$outdir"
+# figure files of earlier versions of this script (named <set>_<content>.png)
+for set in stochseis stochseis_single controls
+do
+    for kind in magnitudes extent passing intervals displacements conditional
+    do
+        rm -f "$outdir/${set}_${kind}.png"
+    done
+done
 
 # first realization of a vector in a catalog directory, as dir:vNNNN_sS (empty if none)
 first_realization() {
@@ -171,7 +181,8 @@ then
     cp $here/intercomparison_export_README.md "$ex/README.md"
     cp $here/intercomparison_read_example.py "$ex/read_example.py"
     cp $here/results/intercomparison/NOTE_for_organisers.md "$ex/"
-    for f in "$outdir"/stochseis_*.png "$outdir"/controls_*.png "$outdir"/stochseis_*metrics.* \
+    for f in "$outdir"/fig*_stochseis*.png "$outdir"/fig*_controls_*.png "$outdir"/extra_*.png \
+             "$outdir"/stochseis_*metrics.* \
              "$outdir"/controls_metrics.* "$outdir"/selection.txt
     do
         if [ -e "$f" ]
@@ -187,4 +198,4 @@ then
     rm -rf "$stage"
     echo "wrote $outdir/stochseis_intercomparison.tar.gz ($(du -h "$outdir/stochseis_intercomparison.tar.gz" | cut -f1))"
 fi
-echo "done: figures in $outdir (stochseis_*, stochseis_single_*, controls_*)"
+echo "done: figures in $outdir (fig6_* to fig10_*, extra_*; sets stochseis, stochseis_single, controls)"

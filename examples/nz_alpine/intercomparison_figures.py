@@ -31,13 +31,14 @@ Conventions (those of the intercomparison poster, AGU 2026):
   projected on each fault, so they apply to any geometry).
 
 Outputs
-  <prefix>_magnitudes.png      Mw of the events recorded at each site            (poster Fig. 6)
-  <prefix>_extent.png          along-strike extent through time, last window yr of the first
-                               realization, hypocentres coloured by depth           (poster Fig. 7)
-  <prefix>_passing.png         passing ratios at the boundaries                    (poster Fig. 8)
-  <prefix>_intervals.png       intervals at each site against the paleoseismic RI  (poster Fig. 9)
-  <prefix>_displacements.png   displacements at each site against the paleoseismic SED (poster Fig. 10)
-  <prefix>_conditional.png     probability of the next recorded event at each site within horizon
+  (figure files are numbered as in the intercomparison poster; <name> is the last part of out_prefix)
+  fig6_<name>_magnitudes.png      Mw of the events recorded at each site
+  fig7_<name>_extent.png          along-strike extent through time, last window yr of the first
+                                  realization, hypocentres coloured by depth
+  fig8_<name>_passing.png         passing ratios at the boundaries
+  fig9_<name>_intervals.png       intervals at each site against the paleoseismic RI
+  fig10_<name>_displacements.png  displacements at each site against the paleoseismic SED
+  extra_<name>_conditional.png    probability of the next recorded event at each site within horizon
                                years, given the time elapsed since the last one (from the pooled
                                intervals; grey: normal renewal model with the paleoseismic RI and sd;
                                vertical line: elapsed, default 309 yr since 1717, to be checked per site)
@@ -190,6 +191,16 @@ def normal_conditional(mu, sd, tgrid, horizon):
     return np.where(surv > 1e-6, (F(tgrid + horizon) - F(tgrid)) / np.maximum(surv, 1e-12), np.nan)
 
 
+FIGNUM = {"magnitudes": "fig6", "extent": "fig7", "passing": "fig8", "intervals": "fig9",
+          "displacements": "fig10", "conditional": "extra"}
+
+
+def figure_path(out_prefix, kind):
+    """<dir>/fig6_<name>_magnitudes.png etc., numbered as in the intercomparison poster."""
+    d, name = os.path.split(out_prefix)
+    return os.path.join(d, f"{FIGNUM[kind]}_{name}_{kind}.png")
+
+
 def fmt(x):
     """Plain number: no decimals from 10 on, otherwise two."""
     return f"{x:.0f}" if abs(x) >= 10 else f"{x:.2f}"
@@ -229,6 +240,7 @@ def main():
                 if len(v):
                     ax.hist(v, bins=bins, density=True, color=c, alpha=0.6)
                 obs_fn(ax, n)
+                ax.set_ylim(0, 1.4 * ax.get_ylim()[1])              # room above everything for the statistics box
                 per = np.mean([len(r["sites"][n][key]) * 10000.0 / r["years"] for r in runs])
                 ax.text(0.98, 0.92, f"n = {len(v)} ({per:.0f} per 10 kyr)" + (
                     f"\nmean {fmt(v.mean())}, sd {fmt(v.std(ddof=1))}" if len(v) > 1 else ""),
@@ -236,7 +248,7 @@ def main():
                         bbox=dict(facecolor="white", alpha=0.75, lw=0, pad=1))
                 ax.set_yticks([])
                 if j == 0:
-                    ax.set_ylabel(label, fontsize=9, color=c)
+                    ax.set_ylabel(label.replace(", ", ",\n"), fontsize=9, color=c)
                 if i == 0:
                     ax.set_title(n)
                 if i == nc - 1:
@@ -244,7 +256,7 @@ def main():
         pooled = "all realizations pooled" if any(len(runs) > 1 for _, runs in cases) else "one realization per case"
         fig.suptitle(f"{ttl}{fig_title}\n({conv}; {pooled})", fontsize=10)
         fig.tight_layout()
-        fig.savefig(f"{out_prefix}_{fname}.png", dpi=120)
+        fig.savefig(figure_path(out_prefix, fname), dpi=120)
         plt.close(fig)
 
     def no_obs(ax, n):
@@ -281,24 +293,25 @@ def main():
             iv = np.concatenate([r["sites"][n]["intervals"] for r in runs])
             ax.plot(tgrid, conditional_probability(iv, tgrid, opt["horizon"]), color=CASE_COLORS[i % 8], label=label)
         ax.axvline(opt["elapsed"], color="k", ls=":", lw=1)
-        ax.set(xlabel="time since the last event at the site [yr]", ylim=(0, 1),
+        ax.set(xlabel="time since the last event at the site [yr]", ylim=(0, 1), xlim=(0, tgrid[-1]),
                ylabel=f"P(next event within {opt['horizon']:g} yr)" if j == 0 else "", title=n)
         if j == 0:
             ax.legend(fontsize=7)
     fig.suptitle(f"{ttl}conditional probability of the next recorded event ({conv}); dotted: "
                  f"{opt['elapsed']:g} yr elapsed", fontsize=10)
     fig.tight_layout()
-    fig.savefig(f"{out_prefix}_conditional.png", dpi=120)
+    fig.savefig(figure_path(out_prefix, "conditional"), dpi=120)
     plt.close(fig)
 
     # rupture extent through time: last window years of the first realization of each case
-    fig, axs = plt.subplots(1, nc, figsize=(3.6 * nc, 6), squeeze=False, sharey=True)
+    fig, axs = plt.subplots(1, nc, figsize=(3.6 * nc + 1.0, 6.5), squeeze=False, sharey=True)
     for i, (label, runs) in enumerate(cases):
         ax = axs[0, i]
         r = runs[0]
         rup = r["rup"]
-        sel = rup["t"] >= r["duration"] - opt["window"]
-        tt = (rup["t"][sel] - (r["duration"] - opt["window"])) / 1e3
+        tstart = max(0.0, r["duration"] - opt["window"])        # the whole run if it is shorter
+        sel = rup["t"] >= tstart
+        tt = (rup["t"][sel] - tstart) / 1e3
         ax.vlines(tt, rup["s0"][sel] / 1e3, rup["s1"][sel] / 1e3, color="0.4", lw=0.8)
         sc = ax.scatter(tt, rup["sh"][sel] / 1e3, c=rup["zh"][sel] / 1e3, cmap="viridis_r", s=12, zorder=3,
                         vmin=0, vmax=20)
@@ -307,15 +320,18 @@ def main():
         for b, sv in r["boundary_s"].items():
             ax.axhspan((sv - 0.5e3 * opt["zone_km"]) / 1e3, (sv + 0.5e3 * opt["zone_km"]) / 1e3, color="0.85",
                        zorder=0)
-            ax.text(0.01, sv / 1e3, b, fontsize=8, va="center")
-        ax.set(xlabel="time [kyr]", title=f"{label}\n{sel.sum()} events Mw > {opt['mw_min']:g}")
+            ax.text(0.015, sv / 1e3, b, fontsize=9, va="center", fontweight="bold",
+                    transform=ax.get_yaxis_transform())                  # x in axes units, y in data units
+        ax.set_xlim(0, (r["duration"] - tstart) / 1e3)
+        ax.set(xlabel="time [kyr]")
+        ax.set_title(f"{label}\n{sel.sum()} events Mw > {opt['mw_min']:g}", fontsize=10)
         if i == 0:
             ax.set_ylabel("along-strike distance from the southern end [km]")
     fig.colorbar(sc, ax=axs[0, -1], label="hypocentre depth [km]")
     fig.suptitle(f"{ttl}rupture extent through time (slip >= {opt['extent_slip']:g} m; Mw > {opt['mw_min']:g})\n"
                  f"last {opt['window'] / 1e3:g} kyr of one realization; dashed: sites (blue south, orange central, "
-                 f"green north); grey: boundaries", fontsize=10)
-    fig.savefig(f"{out_prefix}_extent.png", dpi=120, bbox_inches="tight")
+                 f"green north); grey: boundaries", fontsize=10, y=1.06)
+    fig.savefig(figure_path(out_prefix, "extent"), dpi=120, bbox_inches="tight")
     plt.close(fig)
 
     # passing ratios
@@ -338,10 +354,13 @@ def main():
                            edgecolor="k", lw=0.5)
                     if len(ratios) > 1:
                         ax.plot([x, x], [pct(ratios, 5), pct(ratios, 95)], color="k", lw=1)
-                    ax.text(x, -0.08, f"{tot[0]}", ha="center", fontsize=6)
+                    ax.text(x, -0.09, f"{tot[0]}", ha="center", fontsize=8)
+                else:
+                    ax.text(x, -0.09, "0", ha="center", fontsize=8)
+                    ax.text(x, 0.04, "n/a", ha="center", fontsize=7, rotation=90, color="0.4")
         ax.set_xticks(range(nc))
         ax.set_xticklabels([c[0] for c in cases])
-        ax.set_ylim(-0.12, 1.05)
+        ax.set_ylim(-0.14, 1.05)
         ax.set_ylabel("passing ratio")
         ax.set_title(f"boundary {b}", fontsize=10)
         if ib == 0:
@@ -355,7 +374,7 @@ def main():
                  "whiskers: 5-95 % over realizations; numbers below bars: ruptures reaching the boundary",
                  fontsize=10)
     fig.tight_layout()
-    fig.savefig(f"{out_prefix}_passing.png", dpi=120)
+    fig.savefig(figure_path(out_prefix, "passing"), dpi=120)
     plt.close(fig)
 
     # metrics table
@@ -421,8 +440,7 @@ def main():
         fh.write("| observed | " + " | ".join(
             f"{obs[n]['ri_yr']:.0f} / {obs[n]['ri_sigma_yr'] / obs[n]['ri_yr']:.2f} / {obs[n]['sed_mean_m']:.1f} / -"
             for n in SITES) + " |" + " |" * (6 + len(bnames) * len(opt["pass_km"])) + "\n")
-    print("wrote", ", ".join(f"{out_prefix}_{x}" for x in ("magnitudes.png", "extent.png", "passing.png",
-                                                             "intervals.png", "displacements.png", "metrics.md")))
+    print("wrote", ", ".join(figure_path(out_prefix, k) for k in FIGNUM) + f", {out_prefix}_metrics.md")
 
 
 if __name__ == "__main__":

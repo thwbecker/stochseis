@@ -83,20 +83,23 @@ behaviour it cannot reproduce is where the simulators show something.
 
 ## 3. Figures (`figures/`)
 
-Rows to insert in the intercomparison figures (`stochseis_*`: all
-realizations; `stochseis_single_*`: one realization):
+Rows to insert in the intercomparison figures, numbered as on the
+poster:
 
 | file | intercomparison figure |
 |---|---|
-| `*_magnitudes.png` | magnitudes of the events recorded at each site |
-| `*_extent.png` | along-strike rupture extent through time, hypocentres coloured by depth |
-| `*_passing.png` | passing ratios at boundaries A and B, by direction, 35 and 70 km |
-| `*_intervals.png` | inter-event times at each site against the paleoseismic RI |
-| `*_displacements.png` | single-event displacements at each site against the paleoseismic SED |
-| `*_conditional.png` | (additional) probability of the next event within 50 yr given the time since the last one |
+| `fig6_*_magnitudes.png` | Fig. 6: magnitudes of the events recorded at each site |
+| `fig7_*_extent.png` | Fig. 7: along-strike rupture extent through time, hypocentres coloured by depth |
+| `fig8_*_passing.png` | Fig. 8: passing ratios at boundaries A and B, by direction, 35 and 70 km |
+| `fig9_*_intervals.png` | Fig. 9: inter-event times at each site against the paleoseismic RI |
+| `fig10_*_displacements.png` | Fig. 10: single-event displacements at each site against the paleoseismic SED |
+| `extra_*_conditional.png` | (additional) probability of the next event within 50 yr given the time since the last one |
 | `*_metrics.md` | all numbers below |
 
-`controls_*` shows, on the dip-transition geometry, what two of the model's
+The `*` is `stochseis` (rows, all realizations), `stochseis_single`
+(rows, one realization) or `controls` (control figures).
+
+The control figures (`fig*_controls_*`) show, on the dip-transition geometry, what two of the model's
 controls do: scale-free rupture sizes (ruptures stop at random at all
 sizes) and barriers at the segment boundaries, against the calibrated
 reference.

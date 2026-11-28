@@ -326,9 +326,11 @@ A note for the organisers of the intercomparison, describing the model,
 the rows, the conventions, the results, the limitations and the exported
 catalogs, is in `results/intercomparison/NOTE_for_organisers.md`.
 `make_intercomparison_figures.sh` makes all of them in one call: the
-rows to insert in the poster figures (stochseis as one code, the
-calibrated reference model on the planar and the non-planar geometry,
-with all realizations pooled and with one realization per geometry), the
+rows to insert in the poster figures (stochseis as one code: the
+regular calibration on the planar geometry, with the vector chosen by
+`select_vector.py` to match the central-site CV, and on the non-planar
+geometry, plus the broader round-5 calibration as a bracket; with all
+realizations pooled and with one realization per row), the
 effect of the controls (reference, scale-free sizes, segment-boundary
 barriers), and optionally the catalog export.
 
@@ -480,7 +482,8 @@ Scripts:
   windows, rupture patterns and sizes), `site_analysis.py` (page 3:
   intercomparison panels), `intercomparison_figures.py` (the analyses
   of the intercomparison with its conventions; all of them at once with
-  `make_intercomparison_figures.sh`), `export_catalog.py`
+  `make_intercomparison_figures.sh`; `select_vector.py` picks a posterior
+  vector by site CV), `export_catalog.py`
   (plain tables for exchange), `record_match.py` (page 4: matching records
   of the observed length), `spectrum_figures.py` (cases side by side);
 * synthesis: `control_summary.py`, `predictions.py`,

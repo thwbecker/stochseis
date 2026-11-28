@@ -184,3 +184,22 @@ def test_intercomparison_passing_and_conditional():
     p = conditional_probability(iv, [0.0, 150.0, 250.0], 150.0)
     # at 0: 1 of 6 intervals ends before 150; at 150: 5 at risk, 1 (200) ends before 300; at 250: 4 at risk
     assert np.isclose(p[0], 1 / 6) and np.isclose(p[1], 1 / 5) and np.isnan(p[2])
+
+
+def test_select_vector(tmp_path):
+    rows = []
+    for i, cv in enumerate((0.12, 0.25, 0.30)):
+        for seed in (1, 2):
+            r = _row(i, seed, {"south": 268.0, "central": 249.0, "north": 413.0}, cv,
+                     {"south": 7.5, "central": 7.1, "north": 4.0})
+            r.update(b_fault_below_sat=1.0, bath_mean=1.2)
+            rows.append(r)
+    (tmp_path / "sweep_summary.json").write_text(json.dumps(rows))
+    out = subprocess.run([sys.executable, os.path.join(ROOT, "examples", "nz_alpine", "select_vector.py"),
+                          str(tmp_path), "--threshold", "2"], capture_output=True, text=True, check=True)
+    # only vector 1 (CV 0.25) lies within 0.05 of the observed central CV 0.23
+    assert out.stdout.strip() == "v0001"
+    out = subprocess.run([sys.executable, os.path.join(ROOT, "examples", "nz_alpine", "select_vector.py"),
+                          str(tmp_path), "--threshold", "2", "--cv", "0.12", "--tol", "0.01"],
+                         capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "v0000"

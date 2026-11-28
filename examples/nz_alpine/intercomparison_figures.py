@@ -211,6 +211,7 @@ def main():
         files = case_files(spec)
         if not files:
             sys.exit(f"no catalogs for {spec}")
+        label = label.replace("_", " ")       # underscores stand for spaces (labels pass through shell word lists)
         cases.append((label, [run_stats(p, sites, opt) for p in files]))
         print(f"{label}: {len(files)} realizations")
     nc = len(cases)

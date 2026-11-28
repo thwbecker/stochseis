@@ -35,12 +35,25 @@ behaviour it cannot reproduce is where the simulators show something.
   recurrence interval (RI), its coefficient of variation (CV) and the
   single-event displacement (SED) at the three paleoseismic sites, and
   the b-value of the frequency-magnitude distribution; 100 parameter
-  vectors per geometry, the best 20 rerun as posterior ensembles. The
-  rows show the best-ranked vector of each geometry. For the non-planar
-  geometry: stress drop 9.8 MPa, b = 1.07, ETAS branching ratio 0.13, area
-  threshold of the size rule 488 km^2, strong preference of nucleation
-  for high deficit; all parameters of both geometries are listed in the
-  `*_info.txt` files of the exported catalogs.
+  vectors per geometry, the best 20 rerun as posterior ensembles.
+* **Rows:**
+  * *non-planar*: the best-ranked vector of a calibration that favours
+    regular site records (stress drop 9.8 MPa, b = 1.07, ETAS branching
+    ratio 0.13, area threshold of the size rule 488 km^2, strong
+    preference of nucleation for high deficit);
+  * *planar*: from the same calibration, the vector with the lowest
+    misfit among those whose central-site CV is within 0.05 of the
+    observed 0.23 (the best-ranked planar vector is more regular than the
+    records, central CV about 0.15); the choice is recorded in
+    `selection.txt`;
+  * *non-planar, round 5*: the best vector of a broader calibration that
+    does not favour regularity (closer to Gutenberg-Richter statistics, Bath
+    gap about 1.4, site CVs about 0.35 at both the south and central
+    sites). It brackets the first: the stochastic model can match the
+    regular central record or the less regular south record, but not
+    both, because the two sites share nearly all large ruptures.
+  * All parameters are listed in the `*_info.txt` files of the exported
+    catalogs.
 * **Catalog length:** 5 realizations of 20,000 yr per geometry, analysed
   after a 2,000 yr burn-in. Rows labelled "all realizations" pool the
   five (90,000 yr); rows labelled "one realization" use one (18,000 yr),
@@ -79,36 +92,39 @@ reference.
 
 ## 4. Results (all realizations; one-realization values in `stochseis_single_metrics.md`)
 
-| | planar | non-planar | observed |
-|---|---|---|---|
-| RI / CV / SED, south | 269 yr / 0.16 / 7.1 m | 264 yr / 0.24 / 7.0 m | 268 yr / 0.40 / 7.5 m |
-| RI / CV / SED, central | 270 yr / 0.15 / 7.1 m | 270 yr / 0.23 / 7.1 m | 249 yr / 0.23 / 7.1 m |
-| RI / CV / SED, north | 492 yr / 0.31 / 4.5 m | 407 yr / 0.32 / 4.0 m | 413 yr / 0.25 / 4.0 m |
-| median Mw of events recorded at the sites | 8.28 to 8.29 | 8.24 to 8.26 | |
-| Mw > 7 events per 10,000 yr | 43 | 56 | |
-| median rupture length (Mw > 7) | 542 km | 537 km | |
-| central-site events also rupturing the south site | 0.99 | 0.97 | |
-| passing at A, from the south / north (35 km) | 0.99 / 0.99 | 0.98 / 0.95 | |
-| passing at B, from the south / north (35 km) | 0.42 / 0.86 | 0.53 / 0.50 | |
-| P(event within 50 yr) after 309 yr, south / central / north | 0.94 / 0.91 / 0.08 | 0.96 / 0.97 / 0.25 | |
+The non-planar column is final; the planar and round-5 columns are to
+be completed from `stochseis_metrics.md` of the current figures (marked
+TBD).
+
+| | planar | non-planar | non-planar, round 5 | observed |
+|---|---|---|---|---|
+| RI / CV / SED, south | TBD | 264 yr / 0.24 / 7.0 m | TBD | 268 yr / 0.40 / 7.5 m |
+| RI / CV / SED, central | TBD | 270 yr / 0.23 / 7.1 m | TBD | 249 yr / 0.23 / 7.1 m |
+| RI / CV / SED, north | TBD | 407 yr / 0.32 / 4.0 m | TBD | 413 yr / 0.25 / 4.0 m |
+| median Mw of events recorded at the sites | TBD | 8.24 to 8.26 | TBD | |
+| Mw > 7 events per 10,000 yr | TBD | 56 | TBD | |
+| median rupture length (Mw > 7) | TBD | 537 km | TBD | |
+| central-site events also rupturing the south site | TBD | 0.97 | TBD | |
+| passing at A, from the south / north (35 km) | TBD | 0.98 / 0.95 | TBD | |
+| passing at B, from the south / north (35 km) | TBD | 0.53 / 0.50 | TBD | |
+| P(event within 50 yr) after 309 yr, south / central / north | TBD | 0.96 / 0.97 / 0.25 | TBD | |
 
 * RI and SED match by construction. CV is not imposed site by site; the
   non-planar model matches the central record (0.23) and is more regular
   than the south record (0.24 against 0.40), as is every model we have
   tested: in our ensembles the south and central sites share nearly all
-  large ruptures, which makes their records equally regular.
+  large ruptures, which makes their records equally regular. The round-5
+  row shows the other side of this trade-off.
 * The events recorded at the sites are almost all long, through-going
   ruptures of Mw 8.2 to 8.3. Boundary A stops almost nothing; boundary B
-  stops about half of the ruptures arriving from the south (0.42 on the
-  planar geometry, 0.53 on the non-planar one), consistent with the
-  longer intervals at the north site on the planar geometry. Few
+  stops about half of the ruptures arriving from the south (0.53). Few
   ruptures reach B from the north (see the counts in the passing figure
-  and the metrics), so those ratios are poorly constrained; in one
-  18,000 yr realization of the planar model, none did.
+  and the metrics), so those ratios are poorly constrained; in a single
+  18,000 yr realization there may be none.
 * The calibrated model is strongly time-predictable: at the south and
-  central sites only 10 to 22 percent of intervals exceed 309 yr (the
-  time since 1717), and the conditional probability of an event in the
-  next 50 yr after 309 yr is above 0.9. Models with the same mean RI can
+  central sites only 22 percent of intervals exceed 309 yr (the time
+  since 1717), and the conditional probability of an event in the next
+  50 yr after 309 yr is 0.96 to 0.97. Models with the same mean RI can
   differ strongly here.
 * Controls (non-planar): with scale-free sizes, ruptures are short
   (median 36 km), Mw > 7 events four times as frequent, sites irregular

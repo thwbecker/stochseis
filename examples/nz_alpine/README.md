@@ -325,6 +325,12 @@ last one.
 A note for the organisers of the intercomparison, describing the model,
 the rows, the conventions, the results, the limitations and the exported
 catalogs, is in `results/intercomparison/NOTE_for_organisers.md`.
+The two geometries of the intercomparison are the fully planar mesh and
+the dip-transition (segmented-transition) mesh. The calibration and the
+realization sets used the variable-dip mesh; `run_dip_transition.sh`
+reruns the models of the intercomparison rows and the control cases on
+the dip-transition mesh with their parameters unchanged
+(`rerun_on_geometry.py` takes them from existing catalogs).
 `make_intercomparison_figures.sh` makes all of them in one call: the
 rows to insert in the poster figures (stochseis as one code: the
 regular calibration on the planar geometry, with the vector chosen by
@@ -459,8 +465,9 @@ From the repository root, with the meshes in `data/nz_alpine/`:
     examples/nz_alpine/run_full_campaign.sh $NR_CPUS alpine_r7 100 3 10000 20 5 20000 \
         "planar_coarse variable_dip_coarse" examples/nz_alpine/abc7_regularity.json
 
-    # all intercomparison figures: poster rows (reference model, planar and non-planar, pooled and
-    # one realization), control figures, and with "yes" the catalog export (into results/intercomparison)
+    # the intercomparison package: models on the dip-transition mesh (about 2 to 3 core-hours), then
+    # poster rows, control figures, data, note and tar file (into results/intercomparison)
+    examples/nz_alpine/run_dip_transition.sh $NR_CPUS alpine_dip_transition
     examples/nz_alpine/make_intercomparison_figures.sh alpine_r7 alpine_sets examples/nz_alpine/results/intercomparison yes
 
     # the same analyses for any other choice of cases
@@ -487,7 +494,8 @@ Scripts:
   intercomparison panels), `intercomparison_figures.py` (the analyses
   of the intercomparison with its conventions; all of them at once with
   `make_intercomparison_figures.sh`; `select_vector.py` picks a posterior
-  vector by site CV), `export_catalog.py`
+  vector by site CV; `run_dip_transition.sh` and `rerun_on_geometry.py`
+  rerun models on another geometry), `export_catalog.py`
   (plain tables for exchange), `record_match.py` (page 4: matching records
   of the observed length), `spectrum_figures.py` (cases side by side);
 * synthesis: `control_summary.py`, `predictions.py`,

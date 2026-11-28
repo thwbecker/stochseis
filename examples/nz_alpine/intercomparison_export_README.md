@@ -11,8 +11,8 @@ The data behind the figures in `figures/` (explained in
     figures/                all figures (*.png), metrics tables (*_metrics.md, .csv),
                             selection.txt (which calibration vector each row uses)
     planar/                 data of the planar row (one directory per row or case)
-    non-planar/
-    non-planar_round_5/
+    dip_transition/
+    dip_transition_round_5/
     controls/reference/     data of the cases of the control figures (event tables only)
     controls/scale_free/
     controls/boundaries/
@@ -53,7 +53,7 @@ described in `NOTE_for_organisers.md` (section 2). `read_example.py`
 applies them and prints the site recurrence statistics and passing
 ratios, which equal the tables in `figures/*_metrics.md`:
 
-    python3 read_example.py non-planar
+    python3 read_example.py dip_transition
 
 The magnitudes, rupture extents, hypocentres, intervals and displacements
 in the figures all come from the event tables.

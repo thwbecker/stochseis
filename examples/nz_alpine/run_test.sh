@@ -85,6 +85,8 @@ python3 $here/site_analysis.py "$res/cases/cases_timing" reference "$sets_dir/A_
     soft_clock "$sets_dir/A_clock:v0000" boundaries_10 "$sets_dir/D_boundaries:v0002" --threshold 2
 rm -f "$res"/cases/*_extended.png "$res"/cases/*_table.csv
 
-# the analyses of the intercomparison (poster rows and control figures)
-bash $here/make_intercomparison_figures.sh "$r7" "$sets_dir" "$res/intercomparison"
+# the analyses of the intercomparison: models rerun on the dip-transition geometry, then the
+# poster rows, control figures and the package for the organisers
+bash $here/run_dip_transition.sh "$ncpu" alpine_dip_transition 5 20 20000 "$r7" "$r5" "$sets_dir" || exit 1
+bash $here/make_intercomparison_figures.sh "$r7" "$sets_dir" "$res/intercomparison" yes "" "$r5" alpine_dip_transition
 echo "done: results copied to $res/sets/ and $res/cases/"

@@ -223,3 +223,22 @@ def test_read_example_on_exported_tables(tmp_path):
     assert "south: 100 / 0.00 / 5.0" in out and "central: 100 / 0.00 / 6.0" in out
     assert "north: 200 / 0.00 / 3.0" in out            # only every second event has >= 1 m at the north site
     assert "boundary A: from the south 1.00 (9)" in out  # 9 events after burn-in, all from the south, all pass
+
+
+def test_rerun_on_geometry(tmp_path):
+    from stochseis import Params, Simulation
+    cat = Simulation(Params(duration_yr=50, mag_min=5.0, seed=4, fault_length_km=40, fault_width_km=10,
+                            nucleation_exponent=7.5, hazard_max_area_km2=321.0)).run()
+    cat.save(str(tmp_path / "cat_v0000_s4.npz"))
+    mesh = tmp_path / "mesh.stl"
+    mesh.write_text("solid x\nendsolid x\n")
+    spec = tmp_path / "rows.json"
+    subprocess.run([sys.executable, os.path.join(ROOT, "examples", "nz_alpine", "rerun_on_geometry.py"), str(spec),
+                    "--geometry", str(mesh), "--patch-km", "2", "--n-seeds", "3", "--seed0", "7", "--duration", "900",
+                    "dip_transition", str(tmp_path / "cat_v0000_s4.npz")], check=True, capture_output=True)
+    s = json.loads(spec.read_text())
+    v = s["vectors"][0]
+    assert v["geometry_file"] == str(mesh) and v["patch_km"] == 2.0 and v["duration_yr"] == 900.0
+    assert v["nucleation_exponent"] == 7.5 and v["hazard_max_area_km2"] == 321.0 and "seed" not in v
+    assert s["seeds"] == [7, 8, 9] and s["design"] == "list"
+    assert (tmp_path / "rows_cases.txt").read_text().split() == ["dip_transition", "v0000"]

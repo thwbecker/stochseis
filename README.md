@@ -142,8 +142,11 @@ case) and Alpine Fault (`examples/nz_alpine/`, 50 realizations of
 * `examples/nz_alpine/`: the Alpine Fault, New Zealand (three mesh
   geometries, segment slip rates, three paleoseismic sites); how the
   parameters, including barriers at segment boundaries, change the
-  behaviour of a long fault, and the model tuned to the paleoseismic
-  constraints of the simulator comparison, with predictions.
+  behaviour of a long fault, the model tuned to the paleoseismic
+  constraints of the simulator comparison, with predictions, and the
+  analyses of that comparison applied to stochseis on its two geometries
+  (fully planar and dip transition), with a package of figures, data and
+  a note for its organisers.
 * Planned: UCERF3 fault sections (a network of connected faults), and
   later a fault system represented only probabilistically
   (`docs/networks.md`).
@@ -158,7 +161,7 @@ matplotlib; pytest for the tests; optionally cutde for the half-space
 checks in `examples/checks/`. No compiled code.
 
     python3 -m pip install --user -e ".[test]"     # or set PYTHONPATH to the repository root
-    python3 -m pytest tests                          # 47 tests, about a minute
+    python3 -m pytest tests                          # 52 tests, about a minute
 
     # one run with defaults, 1500 years, seed 3, and its figures
     python3 -m stochseis.cli run - cat.npz --set duration_yr=1500 seed=3 --summary cat.json
@@ -240,7 +243,7 @@ geometry, the released slip per patch, the parameters and run metadata.
 
 ## Copyright and license
 
-Copyright (C) 2026 Thorsten Becker.
+Copyright (C) 2026 Thorsten Becker (thwbecker@post.harvard.edu).
 
 The code, tests and documentation were written by Claude, an AI model
 developed by Anthropic (Claude Opus 5.5), working with Thorsten Becker

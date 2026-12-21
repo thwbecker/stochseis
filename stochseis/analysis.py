@@ -127,7 +127,6 @@ def scaling_fits(cat: Catalog):
     if len(fe) < 20:
         return out
     L = fe["length"]
-    W = fe["width"]
     M0 = fe["m0"]
     wf = cat.fault.width
     small = (L < 0.8 * wf) & (fe["npatch"] >= 4)

@@ -1,7 +1,7 @@
 # stochseis: a stochastic baseline for the Alpine Fault simulator intercomparison
 
 Thorsten Becker (Jackson School of Geosciences, The University of Texas
-at Austin). Code and analysis written by Claude (Anthropic) with
+at Austin; thwbecker@post.harvard.edu). Code and analysis written by Claude (Anthropic) with
 Thorsten Becker; repository: https://github.com/thwbecker/stochseis
 (GNU GPL v3 or later).
 

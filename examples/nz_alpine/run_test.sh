@@ -15,8 +15,11 @@
 #      over rounds 5 to 7 (parameter_effects.py);
 #   5. the site and seismicity panels of contrasting cases (site_analysis.py),
 #      in the layout used for the physics-based models of the intercomparison;
-#   6. the analyses of the intercomparison with its conventions, as rows for
-#      the poster figures and as control figures (make_intercomparison_figures.sh).
+#   6. the analyses of the intercomparison on its two geometries: the models
+#      rerun on the dip-transition mesh and the control cases on the planar
+#      mesh (run_dip_transition.sh, run_on_geometry.sh; about 3 to 4
+#      core-hours), then the poster rows, control figures and the package
+#      for the organisers (make_intercomparison_figures.sh).
 #
 # Results are copied to examples/nz_alpine/results/ (tables and the figures
 # used in the README). Sets A to C are expected in sets_dir already (run
@@ -88,5 +91,9 @@ rm -f "$res"/cases/*_extended.png "$res"/cases/*_table.csv
 # the analyses of the intercomparison: models rerun on the dip-transition geometry, then the
 # poster rows, control figures and the package for the organisers
 bash $here/run_dip_transition.sh "$ncpu" alpine_dip_transition 5 20 20000 "$r7" "$r5" "$sets_dir" || exit 1
-bash $here/make_intercomparison_figures.sh "$r7" "$sets_dir" "$res/intercomparison" yes "" "$r5" alpine_dip_transition
-echo "done: results copied to $res/sets/ and $res/cases/"
+# the control cases on the planar mesh as well (frequency-magnitude comparison on both geometries)
+bash $here/run_on_geometry.sh "$ncpu" alpine_planar data/nz_alpine/alpine_planar_1km_26Jan.stl 40 controls \
+    5 20 20000 "$r7" "$r5" "$sets_dir" || exit 1
+bash $here/make_intercomparison_figures.sh "$r7" "$sets_dir" "$res/intercomparison" yes "" "$r5" \
+    alpine_dip_transition alpine_planar || exit 1
+echo "done: results in $res/sets/, $res/cases/ and $res/intercomparison/"

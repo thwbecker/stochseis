@@ -1,4 +1,4 @@
-# Handoff: stochseis, state as of 6 November 2026
+# Handoff: stochseis, state as of 21 December 2026
 
 For whoever continues this work (a person or a model). The top-level
 `README.md` states the purpose, philosophy and findings; this file
@@ -8,7 +8,7 @@ and what comes next.
 ## 1. Where we are
 
 * **Package.** `stochseis` (Python with numpy, scipy, matplotlib; no
-  compiled code), 47 pytest tests. Planar, segmented and triangulated
+  compiled code), 52 pytest tests. Planar, segmented and triangulated
   (STL) faults on 1 to 2 km patch grids; budget-calibrated,
   deficit-weighted nucleation; ETAS clustering; flood growth with
   deficit-dependent admission and a scale-free or hybrid size rule;
@@ -24,19 +24,32 @@ and what comes next.
   ruptures; the development experiments E1 to E22 in
   `docs/experiments.md`.
 * **Alpine Fault, complete for the intercomparison.**
-  `examples/nz_alpine/`: three geometries, calibration by approximate
-  Bayesian computation (rounds 5 to 7, 900 runs), realization sets A to D
-  (clock, size rule, strength heterogeneity, segment-boundary barriers;
-  50 realizations of 20,000 yr per case), record matching against the
-  three paleoseismic records, and constraint-weighted predictions with
-  ranges (`results/sets/predictions.md`). The analyses used to compare
-  the physics-based models (site magnitudes, rupture extent, passing
-  ratios at boundaries A and B, site intervals and displacements) are
-  reproduced for stochseis catalogs, with conditional probabilities added
-  (`intercomparison_figures.py`), and catalogs can be exported as plain
-  tables (`export_catalog.py`). Open: the organisers' definitions of
-  boundaries A and B (assumed: Jacksons and Springs Junction) and their
-  preferred exchange format.
+  `examples/nz_alpine/`: calibration by approximate Bayesian computation
+  (rounds 5 to 7, 900 runs, on the planar and variable-dip meshes),
+  realization sets A to D (clock, size rule, strength heterogeneity,
+  segment-boundary barriers; 50 realizations of 20,000 yr per case),
+  record matching against the three paleoseismic records, and
+  constraint-weighted predictions with ranges
+  (`results/sets/predictions.md`).
+* **Intercomparison package, ready to send.** The analyses of the
+  intercomparison poster (AGU 2026; site magnitudes, rupture extent,
+  passing ratios at boundaries A and B, site intervals and
+  displacements, numbered fig6 to fig10) are reproduced for stochseis
+  with the poster's conventions, plus conditional probabilities and
+  frequency-magnitude distributions, on the two geometries of the
+  intercomparison: fully planar and dip transition (the
+  segmented-transition mesh; identified from the poster's geometry figure
+  on 28 November). The calibrated models were rerun on the dip-transition
+  mesh with unchanged parameters (`run_dip_transition.sh`); results agree
+  with the variable-dip mesh within sampling. One script
+  (`make_intercomparison_figures.sh ... yes`) writes the figures, the data
+  behind them, `NOTE_for_organisers.md` and a tar file. Final numbers are
+  in the note and in section 5 of the example's README. An e-mail to the
+  organisers with comments on the poster, four figures and an offer of
+  the package was drafted in early December; whether it and the package
+  have been sent is to be recorded here by T. Becker. Open: the organisers' definitions of boundaries A and B
+  (assumed: Jacksons and Springs Junction) and their preferred exchange
+  format.
 * **Implemented, not yet explored.** The hierarchical patch structure
   (`hier_*`, `stochseis/hierarchy.py`, E23 in `docs/experiments.md`):
   first single-fault runs only.
@@ -103,13 +116,22 @@ Observation model and comparison (Alpine Fault):
 
 10. Detection threshold 2 m at the south and central sites and 1 m at
     the north site (whose record includes events of about 1 m); events
-    closer than 30 yr merged.
+    closer than 30 yr merged. For the intercomparison figures the
+    poster's conventions are used instead (Mw > 7, 1 m at all sites, no
+    merging, rupture extent from 0.1 m of slip).
 11. Models are compared with records of the observed length (the last n
     events before a common end time at all sites), not with long-run
     averages, which overstate irregularity.
 12. Predictions weight each realization by the fraction of its records
     that match all three observations; model classes contribute in
     proportion to their fit.
+13. For the intercomparison, stochseis is shown as one code with three
+    rows: planar (the posterior vector with the lowest misfit among those
+    close to the observed central CV), dip transition (best round-7
+    vector) and dip transition, round 5 (a less regular bracket). The
+    regular calibration was not loosened: the south and central sites
+    share nearly all large ruptures, so loosening raises both CVs and
+    worsens the joint fit; the bracket row shows the trade-off instead.
 
 Repository conventions: patches against the GitHub head applied with
 `git apply --index`; cautious, neutral wording in documentation; no
@@ -206,8 +228,12 @@ resemble a UCERF3 region, compared with the UCERF3 example.
 
 * E23 sweep on the single fault (hierarchical patches).
 * Intercomparison: confirm boundary definitions and exchange format;
-  place the physics-based models' emergent statistics inside the
-  stochastic ranges (README of `examples/nz_alpine/`, section 5).
+  send the package if the organisers want it; place the physics-based
+  models' emergent statistics inside the stochastic ranges and compare
+  metrics that are not tied to the tuned recurrence intervals (README of
+  `examples/nz_alpine/`, section 5). A recalibration on the dip-transition
+  mesh itself is possible (ABC campaign, tens of core-hours) but not
+  needed as long as the variable-dip calibration transfers.
 * L2 half-space operator (cutde, N4): accurate dip effects and, if
   wanted, stress transfer between sections.
 * Housekeeping: a line-by-line human review of the code; check the references in `docs/design.md` against the literature.

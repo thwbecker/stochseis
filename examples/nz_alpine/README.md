@@ -14,9 +14,11 @@ history of `docs/alpine.md` (removed 5 November 2026).
 * **Geometries** (`data/nz_alpine/`, STL meshes in km NZTM, not in the
   repository): planar (755 km, dip 50 degrees, 20 km deep), variable dip
   (761 km; 80 degrees in the south, 50 in the centre, 55 to 85 in the
-  north) and segmented transition (the variable-dip geometry with abrupt
-  dip changes at segment ends), resampled onto 1 km ("fine") or 2 km
-  ("coarse") patches.
+  north) and segmented transition (segments of constant dip with the
+  same dips, joined by short transition zones of up to about 10 km), resampled onto
+  1 km ("fine") or 2 km ("coarse") patches. The intercomparison uses two
+  of them: the planar one ("fully planar") and the segmented-transition
+  one ("dip transition"); see section 5.
 * **Slip rates** (`data/nz_alpine/segments.csv`): 27 mm/yr in the south
   and centre, decreasing northward to 15, 5.5 and 4.9 mm/yr, blended over
   10 km at the segment boundaries.
@@ -322,39 +324,89 @@ ratios carry 5 to 95 percent ranges. One addition: the conditional
 probability of the next event at each site given the time since the
 last one.
 
-A note for the organisers of the intercomparison, describing the model,
-the rows, the conventions, the results, the limitations and the exported
-catalogs, is in `results/intercomparison/NOTE_for_organisers.md`.
-The two geometries of the intercomparison are the fully planar mesh and
-the dip-transition (segmented-transition) mesh. The calibration and the
-realization sets used the variable-dip mesh; `run_dip_transition.sh`
-reruns the models of the intercomparison rows and the control cases on
-the dip-transition mesh with their parameters unchanged
-(`rerun_on_geometry.py` takes them from existing catalogs).
-`make_intercomparison_figures.sh` makes all of them in one call: the
-rows to insert in the poster figures (stochseis as one code: the
-regular calibration on the planar geometry, with the vector chosen by
-`select_vector.py` to match the central-site CV, and on the non-planar
-geometry, plus the broader round-5 calibration as a bracket; with all
-realizations pooled and with one realization per row), the
-effect of the controls (reference, scale-free sizes, segment-boundary
-barriers), and with `yes` the data behind every figure (event tables of
-all realizations, full slip of one realization per row, a README and
-`read_example.py`, which recomputes the statistics from the tables) and
-one file to send: `stochseis_intercomparison.tar.gz` with the figures,
-metrics tables, the note and the data.
+**Geometries and models.** The two geometries of the intercomparison are
+the fully planar mesh and the dip-transition mesh (the segmented-transition
+mesh: segments of constant dip joined by short transition zones). The
+calibration and the realization sets of sections 3 and 4 used the planar
+and the variable-dip mesh; `run_dip_transition.sh` reruns the models
+shown here on the dip-transition mesh with their parameters unchanged
+(`rerun_on_geometry.py` takes them from existing catalogs;
+`run_on_geometry.sh` does the same for any mesh). stochseis is shown as
+one code with three rows, and three control cases:
 
-The figures below are a preview: five contrasting cases on a planar
-geometry reconstructed from the paleoseismic sites (a 755 km plane
-dipping 50 degrees to 20 km depth through the three sites; it has the
-same 4,901 patches at 2 km as the provided planar mesh), 2 realizations
-of 20,000 yr per case (`results/intercomparison/`). `run_test.sh` draws
-the same figures for the variable-dip geometry from the 50-realization
-sets; for the planar geometry, pass the planar posterior catalogs of the
-calibration campaign. Boundaries A and B are taken as the segment ends at
-Jacksons and Springs Junction (`--boundary` changes them); this is an
-assumption to be checked against the definitions used for the
-physics-based models.
+| row or case | model | realizations of 20,000 yr |
+|---|---|---|
+| planar | round-7 vector with the lowest misfit among those whose central-site CV is within 0.05 of the observed 0.23 (`select_vector.py`) | 5 |
+| dip transition | best round-7 vector, the reference model of section 3 | 5 |
+| dip transition, round 5 | best round-5 vector: less regular, closer to Gutenberg-Richter; brackets the regular calibration | 5 |
+| controls: reference, scale-free sizes, segment-boundary barriers | as in section 3, on the dip-transition mesh | 20 each |
+
+**Making everything.** `make_intercomparison_figures.sh` writes, into
+`results/intercomparison/`, the figures numbered as on the intercomparison
+poster (`fig6_<set>_magnitudes.png`, `fig7_<set>_extent.png`,
+`fig8_<set>_passing.png`, `fig9_<set>_intervals.png`,
+`fig10_<set>_displacements.png`, and `extra_<set>_conditional.png`; set:
+`stochseis` for the rows with all realizations pooled, `stochseis_single`
+with one realization per row, `controls`), the metrics tables
+(`<set>_metrics.md`), `selection.txt` (which vector each row uses) and
+`extra_controls_fmd.png` (frequency-magnitude distributions of the control
+cases on both geometries). With `yes` as fourth argument it also builds
+the package for the organisers, `export/` and the same folder as
+`stochseis_intercomparison.tar.gz`: the figures, the data behind them
+(event tables of all realizations, full slip of one realization per row),
+a README, `read_example.py` (recomputes the statistics from the tables)
+and `NOTE_for_organisers.md` (model, rows, conventions, results,
+limitations). The figures and the package are not stored in the
+repository; the note is.
+
+**Results** (rows, all realizations pooled, 90,000 yr each; 28 November
+2026):
+
+| | planar | dip transition | dip transition, round 5 | observed |
+|---|---|---|---|---|
+| RI / CV / SED, south | 263 yr / 0.14 / 7.1 m | 265 yr / 0.22 / 7.0 m | 288 yr / 0.35 / 7.3 m | 268 yr / 0.40 / 7.5 m |
+| RI / CV / SED, central | 257 yr / 0.19 / 6.9 m | 269 yr / 0.18 / 7.0 m | 288 yr / 0.35 / 7.2 m | 249 yr / 0.23 / 7.1 m |
+| RI / CV / SED, north | 479 yr / 0.33 / 4.4 m | 445 yr / 0.32 / 4.2 m | 397 yr / 0.34 / 3.7 m | 413 yr / 0.25 / 4.0 m |
+| Mw > 7 events per 10,000 yr | 41 | 53 | 95 | |
+| median rupture length (Mw > 7) | 544 km | 552 km | 40 km | |
+| central-site events also rupturing the south site | 0.99 | 0.99 | 0.91 | |
+| passing at A, from the south / north (35 km; ruptures reaching) | 0.99 (175) / 0.99 (171) | 0.97 (189) / 0.97 (154) | 0.83 (160) / 0.87 (198) | |
+| passing at B, from the south / north (35 km; ruptures reaching) | 0.41 (288) / 0.88 (16) | 0.61 (308) / 0.80 (5) | 0.65 (280) / 0.83 (23) | |
+| P(event within 50 yr) after 309 yr, south / central / north | - / 0.80 / 0.04 | 0.99 / 0.99 / 0.24 | 0.42 / 0.39 / 0.22 | |
+
+* The geometry change makes no difference beyond sampling: the reference
+  model gives site CVs of 0.21 at the south and central sites on the
+  variable-dip mesh (50 realizations) and on the dip-transition mesh (20
+  realizations).
+* The regular rows are close to the central record and more regular than
+  the south record; the round-5 row is the reverse. The south and
+  central sites share 91 to 99 percent of their large ruptures in every
+  row, so the model matches one of the two records, not both.
+* Boundary A stops almost nothing in the regular rows; boundary B stops
+  35 to 60 percent of the ruptures arriving from the south. Few ruptures
+  reach B from the north (5 to 23 in 90,000 yr), so those ratios are not
+  constrained.
+* The conditional probability of an event within 50 yr after 309 yr
+  without one separates the rows most (0.99 against about 0.4 at the
+  south and central sites); '-' marks fewer than 5 intervals that long.
+* Controls on the dip-transition mesh: scale-free sizes give short
+  (median 36 km), four times more frequent Mw > 7 ruptures and irregular
+  sites (CV 0.41 to 0.42); segment-boundary barriers confine ruptures to
+  segments, decouple the south and central sites (0.22 shared) while
+  making both irregular (0.36 and 0.34), and leave the north site almost
+  unreached.
+
+Boundaries A and B are taken as the segment ends at Jacksons and Springs
+Junction (`--boundary` changes them), an assumption to be checked against
+the definitions used for the physics-based models.
+
+**Illustration.** The figures stored here are from an earlier test, not
+from the runs above: five contrasting cases (reference, characteristic,
+scale-free, soft clock, segment-boundary barriers) on a planar geometry
+reconstructed from the paleoseismic sites (a 755 km plane dipping 50
+degrees to 20 km depth; the same 4,901 patches at 2 km as the provided
+planar mesh), 2 realizations of 20,000 yr per case, drawn with an earlier
+version of the figure script (files `planar_*`).
 
 ![Rupture extent through time](results/intercomparison/planar_extent.png)
 
@@ -384,11 +436,10 @@ at the south and central sites the probability rises from near 0 to 1
 within about 100 yr. The dotted line marks 309 yr (since 1717; whether
 that was the last event at each site is to be checked).*
 
-Also written: site magnitudes ([figure](results/intercomparison/planar_magnitudes.png)),
-site intervals ([figure](results/intercomparison/planar_intervals.png)) and
-displacements ([figure](results/intercomparison/planar_displacements.png)),
-in the layout of the intercomparison, and a table of the comparison
-metrics for all cases
+From the same test: site magnitudes ([figure](results/intercomparison/planar_magnitudes.png)),
+site intervals ([figure](results/intercomparison/planar_intervals.png)),
+displacements ([figure](results/intercomparison/planar_displacements.png))
+and the metrics of all five cases
 ([`planar_metrics.md`](results/intercomparison/planar_metrics.md)).
 
 **Exchanging catalogs.** `export_catalog.py` writes stochseis catalogs as
@@ -399,7 +450,11 @@ with `--patch-slip` the full slip distributions (event, patch, slip) with
 a patch table (NZTM coordinates, depth, along-strike and down-dip
 position, area, slip rate). Slip is on the stochseis patch grid, not on
 the triangles of the provided meshes; the patch table gives what is
-needed to map it.
+needed to map it. `intercomparison_export_README.md` (copied into the
+package as `README.md`) describes every column, and
+`intercomparison_read_example.py` (in the package as `read_example.py`,
+numpy only) recomputes the site statistics and passing ratios from the
+tables.
 
 **Assessing differences between the models.** Recurrence intervals and
 displacements were tuned in every model, so their agreement says little.

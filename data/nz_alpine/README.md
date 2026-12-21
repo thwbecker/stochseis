@@ -21,7 +21,13 @@ Inputs for the New Zealand Alpine Fault simulator intercomparison
   file names: `alpine_planar_1km_26Jan.stl`, `alpine_planar05km.stl`,
   `variable_dip_1km_26Jan.stl`, `variable_dip_05km_improved3.stl`,
   `Alpine_full_segmented_transition_05km_d20.stl`.
-  Point `geometry_file` at them.
+  Point `geometry_file` at them. The two geometries of the
+  intercomparison are the fully planar one (`alpine_planar_*`) and the
+  dip-transition one, which is the segmented-transition mesh (segments of
+  constant dip, 80 degrees in the south, 50 in the centre and 60 to 85 in
+  the north, joined by short transition zones); the variable-dip meshes
+  have the same segment dips and were used for the stochseis calibration
+  (see `examples/nz_alpine/README.md`, section 5).
 * `segments.csv`: Alpine, Hope and Wairau fault segments with end
   points (NZTM and longitude/latitude), rake and slip rate, as provided
   by the organisers; stochseis uses the Alpine and Wairau segments

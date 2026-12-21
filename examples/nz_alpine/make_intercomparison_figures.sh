@@ -11,8 +11,8 @@
 # run_dip_transition.sh (<dip_dir>); if that directory does not exist, the
 # variable-dip catalogs of the calibration are used instead and labelled so.
 #
-#   1. poster rows (stochseis as one code), written as <outdir>/stochseis_* (all
-#      realizations pooled) and <outdir>/stochseis_single_* (one realization per row):
+#   1. poster rows (stochseis as one code), as set "stochseis" (all realizations
+#      pooled) and set "stochseis_single" (one realization per row):
 #        planar                   round-7 vector with the lowest misfit among those
 #                                 whose central-site CV is within 0.05 of the observed
 #                                 0.23 (select_vector.py)
@@ -21,7 +21,7 @@
 #                                 Gutenberg-Richter, bracketing the regular calibration
 #      the choice is written to <outdir>/selection.txt
 #   2. extra figures, what the stochastic controls do (reference, scale-free sizes,
-#      segment-boundary barriers): <outdir>/controls_*
+#      segment-boundary barriers): set "controls"
 #   3. with export=yes, the complete package in <outdir>/export/ (NOTE_for_organisers.md,
 #      figures/, one data directory per row and control case, README.md,
 #      read_example.py) and the same folder as one file to send:

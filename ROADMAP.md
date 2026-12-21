@@ -37,10 +37,9 @@ in git.
 6. E23 (`docs/experiments.md`): sweep of the hierarchical patch option on
    the single fault (barrier and nucleation exponents, radius range,
    nesting; at least 3000 yr burn-in).
-7. Intercomparison follow-up: the organisers' definitions of boundaries A
-   and B and their preferred exchange format; sending the package;
-   comparing the physics-based models with the stochastic ranges on
-   metrics not tied to the tuned recurrence intervals.
+7. Intercomparison analysis: comparing the physics-based models with the
+   stochastic ranges on metrics not tied to the tuned recurrence
+   intervals; boundary positions other than the assumed ones if needed.
 8. Alpine-Hope geometry (needs the Hope mesh; follows from N2); the L2
    half-space operator (cutde, N4) for accurate dip effects and stress
    transfer between sections.

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # All figures of the intercomparison analyses for stochseis, the data behind
-# them and one package to send, from existing catalogs (examples/nz_alpine/
+# them and one package, from existing catalogs (examples/nz_alpine/
 # README.md, section 5). Run from the repository root.
 #
 # Geometries: the two of the intercomparison, fully planar and dip transition
@@ -24,7 +24,7 @@
 #      segment-boundary barriers): set "controls"
 #   3. with export=yes, the complete package in <outdir>/export/ (NOTE_for_organisers.md,
 #      figures/, one data directory per row and control case, README.md,
-#      read_example.py) and the same folder as one file to send:
+#      read_example.py) and the same folder as one file:
 #        <outdir>/stochseis_intercomparison.tar.gz
 #
 # Figure files are numbered as on the intercomparison poster, followed by the row set

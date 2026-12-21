@@ -31,7 +31,7 @@ and what comes next.
   record matching against the three paleoseismic records, and
   constraint-weighted predictions with ranges
   (`results/sets/predictions.md`).
-* **Intercomparison package, ready to send.** The analyses of the
+* **Intercomparison package, complete.** The analyses of the
   intercomparison poster (AGU 2026; site magnitudes, rupture extent,
   passing ratios at boundaries A and B, site intervals and
   displacements, numbered fig6 to fig10) are reproduced for stochseis
@@ -44,12 +44,9 @@ and what comes next.
   with the variable-dip mesh within sampling. One script
   (`make_intercomparison_figures.sh ... yes`) writes the figures, the data
   behind them, `NOTE_for_organisers.md` and a tar file. Final numbers are
-  in the note and in section 5 of the example's README. An e-mail to the
-  organisers with comments on the poster, four figures and an offer of
-  the package was drafted in early December; whether it and the package
-  have been sent is to be recorded here by T. Becker. Open: the organisers' definitions of boundaries A and B
-  (assumed: Jacksons and Springs Junction) and their preferred exchange
-  format.
+  in the note and in section 5 of the example's README. Boundaries A and
+  B are assumed at Jacksons and Springs Junction (`--boundary` changes
+  them).
 * **Implemented, not yet explored.** The hierarchical patch structure
   (`hier_*`, `stochseis/hierarchy.py`, E23 in `docs/experiments.md`):
   first single-fault runs only.
@@ -227,9 +224,8 @@ resemble a UCERF3 region, compared with the UCERF3 example.
 ### 6.3 Also pending
 
 * E23 sweep on the single fault (hierarchical patches).
-* Intercomparison: confirm boundary definitions and exchange format;
-  send the package if the organisers want it; place the physics-based
-  models' emergent statistics inside the stochastic ranges and compare
+* Intercomparison analysis: place the physics-based models' emergent
+  statistics inside the stochastic ranges and compare
   metrics that are not tied to the tuned recurrence intervals (README of
   `examples/nz_alpine/`, section 5). A recalibration on the dip-transition
   mesh itself is possible (ABC campaign, tens of core-hours) but not

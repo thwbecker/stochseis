@@ -14,8 +14,8 @@ Inputs for the New Zealand Alpine Fault simulator intercomparison
   SED and RI values; sed_min and sed_max include measurement
   uncertainty. ri_sigma_yr is interpreted in stochseis as the standard
   deviation of individual recurrence intervals (so ri_sigma / ri is the
-  CV: 0.40, 0.23, 0.25 south to north); this interpretation needs to be
-  confirmed with the data providers.
+  CV: 0.40, 0.23, 0.25 south to north); this interpretation is an
+  assumption.
 * Fault geometries (STL, coordinates in km NZTM, depth negative) are not
   stored in the repository because of their size (9 to 39 MB). Expected
   file names: `alpine_planar_1km_26Jan.stl`, `alpine_planar05km.stl`,

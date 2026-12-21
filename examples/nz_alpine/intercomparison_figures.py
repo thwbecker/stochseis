@@ -26,8 +26,8 @@ Conventions (those of the intercomparison poster, AGU 2026):
   when it extends pass_km (35 or 70 km) beyond; the passing ratio is
   passes / reaches, separately for ruptures from the south and from the
   north. The default boundaries A and B are the segment ends at Jacksons
-  and at Springs Junction, an assumption to be checked against the
-  organisers' definitions (positions are given as NZTM points and
+  and at Springs Junction, an assumption that --boundary changes
+  (positions are given as NZTM points and
   projected on each fault, so they apply to any geometry).
 
 Outputs

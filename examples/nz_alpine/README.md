@@ -397,8 +397,8 @@ repository; the note is.
   unreached.
 
 Boundaries A and B are taken as the segment ends at Jacksons and Springs
-Junction (`--boundary` changes them), an assumption to be checked against
-the definitions used for the physics-based models.
+Junction (`--boundary` changes them), an assumption; the positions used
+for the physics-based models may differ.
 
 **Illustration.** The figures stored here are from an earlier test, not
 from the runs above: five contrasting cases (reference, characteristic,

@@ -199,7 +199,9 @@ simulator from a model without physics; a value outside it is what its
 physics adds. We can compute these ranges for any statistic and catalog
 length you choose.
 
-## 8. Questions for the organisers
+## 8. Assumptions
 
-1. The positions and zone widths of boundaries A and B.
-2. A preferred exchange format for catalogs, if different from section 6.
+1. Boundaries A and B at the segment ends at Jacksons and Springs
+   Junction, with a 10 km zone (section 2); other positions can be used.
+2. Catalog exchange in the plain tables of section 6; other formats can
+   be written.

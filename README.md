@@ -30,9 +30,10 @@ literature. Copyright and license: see the end of this file.
   model reproduces once it is tuned to the same constraints do not by
   themselves demonstrate the physics; features it cannot reproduce are
   where simulators show something.
-* **Few rules, few parameters.** Each rule is kept only if it is needed
-  to match an observation, and it is described by as few parameters as
-  possible. Where two formulations give the same result, the one with
+* **Few rules, few parameters.** The rules are generic: they describe any
+  fault, use no site-specific features, and are described by as few
+  parameters as possible. A mismatch with an observation is a result, not
+  a reason to add a rule. Where two formulations give the same result, the one with
   fewer parameters and the faster run is kept.
 * **Same constraints, same observation model.** Models are compared with
   data the way the data were collected: synthetic paleoseismic records
@@ -132,9 +133,11 @@ large; and self-similar triggering.
    reference model every M >= 7.5 event that ruptures one of the two sites
    ruptures both. Barriers of moderate strength (factor 3) at all segment
    boundaries bring this to 63 percent, within sampling error of the
-   observations, but then the north record is not matched. A single
-   barrier between the two sections is the simplest addition suggested by
-   the data and is untested.
+   observations, but the barriers are put in by hand and the north record
+   is then not matched. They are a sensitivity test, not part of the
+   baseline. Regular sites together with rupture through that boundary
+   about half the time is something the baseline does not produce, and
+   therefore where physics-based simulators can show their value.
 7. **What should not be concluded.** The difference between the regular
    central (CV 0.23) and less regular south (0.40) record is 1.1 to 1.7
    standard errors, too weak to reject a model. Results do not depend on

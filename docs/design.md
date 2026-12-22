@@ -140,12 +140,30 @@ stochseis adds is finite ruptures with slip on a fault surface.
   dated evidence in the data), but the reference is far outside sampling
   error and factor 3 is within it. That case fails the joint match at the
   north site (7 percent), because barriers were placed at all four
-  segment boundaries. A single barrier between the south and central
-  sections is the simplest addition suggested by the data, and is
-  untested.
+  segment boundaries. Barriers are a sensitivity test and not part of the
+  baseline: placing and tuning them where the data show ruptures stopping
+  would fit the observation instead of testing it.
 * Fault geometry enters only through slip rates and the amplitude of
   crack slip (L0 and L1). That results do not depend on geometry is
   therefore a property of the model, not a finding about the fault.
+
+### 1.3 Which observations can tell simulators apart
+
+The baseline is useful for what it fails to do with generic rules.
+
+| observation | baseline | use for telling simulators apart |
+|---|---|---|
+| mean interval, displacement | tuned, and tied by the slip budget | none |
+| Gutenberg-Richter, Omori decay | put in | none by matching; a simulator that generates them explains them |
+| Bath's law, foreshocks | follow from the above | little |
+| CV at one site | about 0.2 to 0.4 depending on calibration | little |
+| probability of an event within 50 yr after 309 yr | about 0.4 to 0.99 at the south and central sites for models with similar mean intervals | not constrained by the null; compare simulators with each other |
+| regular sites together with rupture through the South Westland-Central boundary about half the time | not produced without barriers put in by hand | strong |
+| order in time of passing and stopping ruptures | not evaluated; the only long-term memory is the slip deficit | possibly strong |
+
+The baseline itself should be simpler than the calibrated Alpine model,
+which has ten varied parameters. The five-parameter version of section
+1.1 is the appropriate null model if it does about as well.
 
 ## 2. Rules
 

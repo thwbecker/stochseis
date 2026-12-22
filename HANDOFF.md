@@ -151,9 +151,9 @@ core: about 1 min with events down to M4, about 12 min down to M3.
 1. **Shared rupture of the south and central sections.** Observed in 45
    to 48 percent of earthquakes, nearly always in the regular models.
    Barriers at all four segment boundaries give 63 percent (factor 3) and
-   12 percent (factor 10) but spoil the north record. Next test: one
-   barrier, between the two sections only. This needs a strength factor
-   per boundary; `segment_boundary_strength` now applies to all of them.
+   12 percent (factor 10) but spoil the north record. This is
+   kept as a result: barriers are a sensitivity test, not part of the
+   baseline, and are not to be tuned to this observation.
    The constraint-weighted predictions were not conditioned on shared
    rupture and inherit this mismatch.
 2. **Regularity versus aftershock statistics** is a property of the model
@@ -227,10 +227,9 @@ resemble a UCERF3 region, compared with the UCERF3 example.
 
 ### 6.3 Also pending
 
-* Single barrier between the South Westland and Central sections
-  (section 5, item 1), and a minimal model with only the slip budget, b,
-  the crossover size, one displacement scale and the branching ratio
-  (`docs/design.md`, section 1.1).
+* A minimal model with only the slip budget, b, the crossover size, one
+  displacement scale and the branching ratio (`docs/design.md`, sections
+  1.1 and 1.3), as the null model for the comparison.
 * E23 sweep on the single fault (hierarchical patches).
 * Intercomparison analysis: place the physics-based models' emergent
   statistics inside the stochastic ranges and compare

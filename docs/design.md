@@ -72,11 +72,79 @@ expected moment release equals the tectonic moment rate, with a weak
 global feedback on the fault-average deficit that keeps the balance
 stable.
 
-Everything not listed above (magnitude distribution of fault events and
-its curvature, Bath's law, recurrence statistics, foreshock fractions,
-moment-area scaling, stress heterogeneity, aftershock productivity of
-individual sequences) is emergent and is what the analysis tools
-measure.
+Assumptions A1 to A7 describe the defaults. The model calibrated to the
+Alpine Fault changes three of them (section 2.7).
+
+### 1.1 Which rule produces which pattern
+
+The aim is the smallest set of rules, so it matters which patterns are
+put in, which follow, and which are set by tuning. The evidence is in
+`docs/experiments.md` (E numbers) and `examples/nz_alpine/README.md`.
+
+| pattern | simplest rule that gives it | status |
+|---|---|---|
+| displacement / interval at a point = slip rate | slip budget | follows, no free parameter; observed 28.0, 28.5 and 9.7 mm/yr at the three Alpine sites against prescribed 27, 27 and 9.4 to 9.9 |
+| Gutenberg-Richter | scale-free stopping | imposed; b is an input, and state-only arrest does not give it (E10, E17) |
+| Omori decay | power-law triggering | imposed; the observed p is below the input p because of secondary triggering (E11) |
+| Bath gap | Gutenberg-Richter plus triggering with alpha = b | follows in form; its value is set by the branching ratio (1.8 to 1.05 for 0 to 0.8, E6) |
+| foreshocks above chance | the same triggering | follows, no further parameter (E19) |
+| characteristic large events | arrest by the fault state only | follows; their size is set by how rarely ruptures start (E10) |
+| quasi-periodic large events | slip budget plus ruptures that fill the fault | follows; M >= 7 CV 0.38 on a 100 km fault, 0.82 to 0.88 on 200 to 400 km, same rules (E7) |
+| more regular points on a long fault | the above plus nucleation favouring high deficit, and slip limited by the deficit | needs the added rules of section 2.7 |
+| slip-predictable records | slip limited by the deficit | built in by that rule, not a prediction |
+
+Read this way, three rules carry most of the content: (1) a slip budget;
+(2) ruptures that stop at random while small and only where the fault is
+not ready once large; (3) self-similar triggering. Rule 2 imposes
+Gutenberg-Richter for small events, and its crossover size sets how
+characteristic, and how regular, the large ones are. The other rules
+adjust amplitudes. Within the ranges explored for the Alpine Fault (slip
+CV 0.1 to 0.5, ln-sigma up to 0.2, slip capped at the deficit), slip
+roughness and stress-drop scatter have no measurable effect on site and
+event statistics, and stress drop, initiation rate and nucleation exponent
+act on the same quantity, the displacement scale. A version with only
+the slip budget, b, the crossover size, one displacement scale and the
+branching ratio is therefore a candidate minimal model. It has not been
+run.
+
+The ingredients are not new as point processes: loading with a memory of
+past release is the stress release model (Vere-Jones, 1978) and
+long-term fault memory (Neely et al., 2022), and combining it with
+short-term triggering was proposed by Schoenberg and Bolt (2000). What
+stochseis adds is finite ruptures with slip on a fault surface.
+
+### 1.2 What the Alpine Fault comparison does and does not show
+
+* Ten parameters were varied against ten numbers (interval, CV and
+  displacement at three sites, and b). Three of those are tied by the
+  slip budget. Agreement therefore shows consistency, not support for
+  individual rules, as accepted parameters that resemble their priors
+  also indicate.
+* About 16 percent of synthetic record sets match all three sites. An
+  ideal model with the observed interval and CV at each site and
+  independent sites would pass the same test in about 71 percent
+  (lognormal intervals), so the match is partial. It is limited mainly by
+  the south CV (matched in about a third of record sets).
+* The difference between the south and central CVs (0.40 and 0.23) is
+  1.1 to 1.7 standard errors, depending on the error estimate, and
+  published values for the southern record range from 0.33 to 0.44 with
+  the event set and method. It is weak evidence against any model.
+* Rupture of the south and central sections together is the stronger
+  test. Paleoseismic reconstructions of 20 earthquakes find that about
+  half ruptured both sections (Howarth et al., 2021, as cited in later
+  work; not checked in the paper itself). Of the M >= 7.5 events that
+  rupture either site, the reference model ruptures both in 100 percent,
+  the segment-boundary barriers of factor 3 in 63 percent and of factor
+  10 in 12 percent. The definitions differ (site slip in the model,
+  dated evidence in the data), but the reference is far outside sampling
+  error and factor 3 is within it. That case fails the joint match at the
+  north site (7 percent), because barriers were placed at all four
+  segment boundaries. A single barrier between the south and central
+  sections is the simplest addition suggested by the data, and is
+  untested.
+* Fault geometry enters only through slip rates and the amplitude of
+  crack slip (L0 and L1). That results do not depend on geometry is
+  therefore a property of the model, not a finding about the fault.
 
 ## 2. Rules
 
@@ -92,9 +160,9 @@ have to produce the same object.
 
 ### 2.2 Nucleation
 
-Background nucleations are uniform over the fault area in space and
-Poisson in time with rate nu_bg = nu_tot (1 - n), where n is the ETAS
-branching ratio. Every event with magnitude M triggers a Poisson number
+Background nucleations have a mean rate nu_bg = nu_tot (1 - n), where n
+is the ETAS branching ratio, and by default follow the local slip deficit
+(section 2.6); the alternative is uniform in space. Every event with magnitude M triggers a Poisson number
 of offspring with mean K0 10^(alpha (M - M_min)), delayed by
 (t + c)^-p from the onset time of a slip-weighted random patch of the
 parent, and displaced from it by a 2-D power-law kernel
@@ -134,10 +202,10 @@ added, since they are forced to slip. Independently, the admitted
 rupture stops with probability 1 - (A_k / A_{k+1})^b at each increment
 of its area (or the moment-based equivalent).
 
-In addition, the mean slip of any event is capped at the mean positive
-deficit on its rupture (``cap_by_deficit``); roughness and conditioning
-still redistribute slip, so local overshoot remains. Without the cap,
-events nucleating in relaxed zones release their full stress-drop slip
+Optionally, the mean slip of any event is capped at the mean positive
+deficit on its rupture (``cap_by_deficit``, off by default); roughness and
+conditioning still redistribute slip, so local overshoot remains. With
+uniform nucleation and without the cap, events nucleating in relaxed zones release their full stress-drop slip
 regardless of the budget, which drives the fault to a depleted
 equilibrium once the nucleation rate is high.
 
@@ -149,7 +217,8 @@ produces characteristic rather than GR size distributions (ROADMAP,
 tests of 2 November 2026). rho_c therefore
 controls how strongly the slip budget shapes ruptures: small values give
 a pure epidemic GR model with ruptures independent of the budget, large
-values give budget-controlled, quasi-periodic behaviour. Two earlier
+values truncate the largest events without making them more periodic
+(E8). Two earlier
 formulations were tried and rejected: a front-averaged arrest hazard
 (smooths over barriers, so ruptures crossed them) and admission without
 the contiguity requirement (ruptures percolated through semi-depleted
@@ -220,6 +289,24 @@ productivity by the global acceptance; because acceptance inside a fresh
 rupture is far below average, that halved the direct aftershocks of
 M >= 6 events and raised Bath's gap to about 1.3, and it was replaced.
 
+### 2.7 Rules added for the Alpine Fault calibration
+
+* Slip is capped patch by patch at the local deficit
+  (``slip_mode = "local_cap"``). With uncapped crack slip, the slip
+  released at a point varies from event to event and its recurrence CV
+  stays near 0.4 or above.
+* The size hazard acts only below a rupture area
+  ``hazard_max_area_km2``; larger ruptures stop only by the fault state.
+* The admission rule is q = 1 - exp(-(rho / rho_c)^m) with
+  m = ``admission_exponent`` (2 by default), and nucleation follows the
+  deficit to the power ``nucleation_exponent`` (1 by default).
+* Crack amplitudes are corrected for dip and rake (``dip_correction``).
+* Parameters that section 3 treats as fixed or as defaults were moved:
+  slip CV 0.1 to 0.5 instead of 0.75, stress drop 5 to 10 MPa instead of
+  3, and an initiation rate below the budget-calibrated one
+  (``budget_scale``). Regular recurrence was reached with slip that is
+  smoother than slip models suggest.
+
 ## 3. Parameters and their provenance
 
 Fixed from published work (treated as data, not tuned):
@@ -228,7 +315,7 @@ Fixed from published work (treated as data, not tuned):
 |---|---|---|
 | Hurst exponent H | 0.75 | Mai and Beroza (2002), median of 44 slip models |
 | correlation lengths | a_x = 2 + L/3 km, a_z = 1 + W/3 km | Mai and Beroza (2002), eq. 4 |
-| slip CV | 0.75 | Graves and Pitarka (2010) use 0.85; LeVeque et al. (2016) 0.75 |
+| slip CV | 0.75 (0.1 to 0.5 for the Alpine Fault, section 2.7) | Graves and Pitarka (2010) use 0.85; LeVeque et al. (2016) 0.75 |
 | jump distance | 5 km | UCERF3 plausibility filter (Field et al., 2014) |
 | rupture speed | 0.8 v_s | typical sub-Rayleigh values, e.g. Heaton (1990) |
 | supershear fraction and speed | 0.1, 1.5 v_s | Bao et al. (2022) |
@@ -265,9 +352,9 @@ of a run should be treated as burn-in.
   large at the default value; this needs a decision.
 * Aftershocks are placed on the fault plane; off-fault seismicity is not
   represented.
-* Sub-patch events do not debit the budget (their moment is a few
-  percent of the total for b = 1 and a patch magnitude two to three units
-  below the maximum).
+* Sub-patch events are debited on their nucleation patch only (their
+  moment is a few percent of the total for b = 1 and a patch magnitude
+  two to three units below the maximum).
 * Single-fault results depend on the fault length through the maximum
   magnitude; a fault network changes this.
 * The analytic calibration assumes every patch of the fault is reachable
@@ -313,6 +400,10 @@ Helmstetter, A., Y. Y. Kagan and D. D. Jackson (2006), Comparison of
 short-term and time-independent earthquake forecast models for southern
 California, Bull. Seismol. Soc. Am., 96, 90-106.
 
+Howarth, J. D., et al. (2021), Spatiotemporal clustering of great
+earthquakes on a transform fault controlled by geometry, Nature Geosci.,
+14, 314-320, doi:10.1038/s41561-021-00721-4.
+
 Kanamori, H., and D. L. Anderson (1975), Theoretical basis of some
 empirical relations in seismology, Bull. Seismol. Soc. Am., 65,
 1073-1095.
@@ -329,6 +420,10 @@ Kinematic rupture scenarios and synthetic displacement data: An example
 application to the Cascadia subduction zone, J. Geophys. Res. Solid
 Earth, 121, 6658-6674.
 
+Neely, J. S., L. Salditch, B. D. Spencer and S. Stein (2022), A more
+realistic earthquake probability model using long-term fault memory,
+Bull. Seismol. Soc. Am., doi:10.1785/0120220083.
+
 Noda, H., N. Lapusta and H. Kanamori (2013), Comparison of average
 stress drop measures for ruptures with heterogeneous stress change and
 implications for earthquake physics, Geophys. J. Int., 193, 1691-1712.
@@ -343,8 +438,15 @@ frequency-size relationship from small to large earthquakes, Nature,
 Savage, J. C. (1983), A dislocation model of strain accumulation and
 release at a subduction zone, J. Geophys. Res., 88, 4984-4996.
 
+Schoenberg, F., and B. Bolt (2000), short-term exciting, long-term
+correcting models, Bull. Seismol. Soc. Am. (full title, volume and pages
+to be added).
+
 Scholz, C. H. (1982), Scaling laws for large earthquakes: Consequences
 for physical models, Bull. Seismol. Soc. Am., 72, 1-14.
+
+Vere-Jones, D. (1978), stress release model, J. Phys. Earth (full title,
+volume and pages to be added).
 
 Page and volume numbers above were written from memory and should be
 checked against erdbeben.bib before being cited.

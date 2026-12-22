@@ -41,8 +41,9 @@ behaviour it cannot reproduce is where the simulators show something.
   calibration was run on the planar mesh and on a variable-dip mesh with
   the same segment dips as the dip-transition mesh; the dip-transition
   rows use the parameters calibrated on the variable-dip mesh unchanged.
-  The geometry change makes no difference beyond sampling: the reference
-  model gives site CVs of 0.21 at the south and central sites on both
+  The geometry change makes no difference beyond sampling, as expected
+  for a model in which geometry enters only through slip rates and slip
+  amplitude: the reference model gives site CVs of 0.21 at the south and central sites on both
   meshes (50 realizations on the variable-dip mesh, 20 on the
   dip-transition mesh), with the same recurrence intervals within 5 yr.
 * **Rows:**
@@ -59,9 +60,7 @@ behaviour it cannot reproduce is where the simulators show something.
   * *dip transition, round 5*: the best vector of a broader calibration that
     does not favour regularity (closer to Gutenberg-Richter statistics, Bath
     gap about 1.4, site CVs about 0.35 at both the south and central
-    sites). It brackets the first: the stochastic model can match the
-    regular central record or the less regular south record, but not
-    both, because the two sites share nearly all large ruptures.
+    sites). It brackets the first.
   * All parameters are listed in the `*_info.txt` files of the exported
     catalogs.
 * **Catalog length:** 5 realizations of 20,000 yr per row (20 per control
@@ -124,15 +123,20 @@ reference.
 '-': fewer than 5 intervals that long. Pooled over 5 realizations of
 18,000 yr after burn-in (90,000 yr per row).
 
-* **Paleoseismic fit.** RI and SED match by construction. CV is not
-  imposed site by site. The regular rows (planar, dip transition) are
+* **Paleoseismic fit.** RI, CV and SED at the sites were all calibration
+  targets, so agreement is not a test. The regular rows (planar, dip transition) are
   close to the central record (CV 0.18 to 0.19 against 0.23) and more
   regular than the south record (0.14 to 0.22 against 0.40); the round-5
-  row is the reverse (0.35 at both sites). In every model we tested, the
-  south and central sites share nearly all large ruptures (0.91 to 0.99
-  of central-site events also rupture the south site), which makes their
-  records equally regular; the stochastic model can match one of the two
-  records but not both.
+  row is the reverse (0.35 at both sites). The difference between the
+  two observed CVs is only 1.1 to 1.7 standard errors.
+* **Shared rupture.** In all three rows the south and central sites share
+  nearly all large ruptures (0.91 to 0.99 of central-site events also
+  rupture the south site). Paleoseismic reconstructions find rupture
+  through the boundary between the South Westland and Central sections in
+  45 to 48 percent of the last 19 to 20 earthquakes (Howarth et al.,
+  2021, doi:10.1038/s41561-021-00721-4, and later work). The definitions
+  differ, but the gap is far beyond sampling error: this is the clearest
+  mismatch of the stochastic model.
 * **Ruptures.** The events recorded at the sites are almost all long,
   through-going ruptures of Mw 8.2 to 8.3 (median length about 550 km in
   the regular rows). The round-5 row adds many partial ruptures (median
@@ -191,8 +195,10 @@ burn-in (first 10 percent of each run) is not removed in the export.
 
 Because recurrence intervals and displacements were tuned in every model,
 we suggest comparing the emergent statistics (magnitudes at the sites,
-rupture lengths, passing ratios, co-rupture of sites, hypocentre
-locations, conditional probabilities), and judging each simulator's value
+rupture lengths, passing ratios, hypocentre locations, conditional
+probabilities, and above all the fraction of large earthquakes that
+rupture the South Westland and Central sections together, which is
+observed and was not a tuning target here), and judging each simulator's value
 against the range of the stochastic ensemble computed for a catalog of
 the same length. A value inside that range does not distinguish the
 simulator from a model without physics; a value outside it is what its

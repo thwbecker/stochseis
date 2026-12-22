@@ -86,7 +86,7 @@ put in, which follow, and which are set by tuning. The evidence is in
 | displacement / interval at a point = slip rate | slip budget | follows, no free parameter; observed 28.0, 28.5 and 9.7 mm/yr at the three Alpine sites against prescribed 27, 27 and 9.4 to 9.9 |
 | Gutenberg-Richter | scale-free stopping | imposed; b is an input, and state-only arrest does not give it (E10, E17) |
 | Omori decay | power-law triggering | imposed; the observed p is below the input p because of secondary triggering (E11) |
-| Bath gap | Gutenberg-Richter plus triggering with alpha = b | follows in form; its value is set by the branching ratio (1.8 to 1.05 for 0 to 0.8, E6) |
+| Bath's law | Gutenberg-Richter plus triggering with alpha = b | emergent (Helmstetter and Sornette, 2003); the value depends on the branching ratio (mean gap 1.40 to 1.05 for 0.3 to 0.8, E6), and the gap grows to about 2 for ruptures that span an isolated fault |
 | foreshocks above chance | the same triggering | follows, no further parameter (E19) |
 | characteristic large events | arrest by the fault state only | follows; their size is set by how rarely ruptures start (E10) |
 | quasi-periodic large events | slip budget plus ruptures that fill the fault | follows; M >= 7 CV 0.38 on a 100 km fault, 0.82 to 0.88 on 200 to 400 km, same rules (E7) |
@@ -130,9 +130,10 @@ stochseis adds is finite ruptures with slip on a fault surface.
   published values for the southern record range from 0.33 to 0.44 with
   the event set and method. It is weak evidence against any model.
 * Rupture of the south and central sections together is the stronger
-  test. Paleoseismic reconstructions of 20 earthquakes find that about
-  half ruptured both sections (Howarth et al., 2021, as cited in later
-  work; not checked in the paper itself). Of the M >= 7.5 events that
+  test. In paleoseismic reconstructions of the last 19 to 20 earthquakes,
+  45 to 48 percent ruptured through the boundary between the two sections
+  and the others stopped there (Howarth et al., 2021, and the 2024 study
+  listed in section 5; values from abstracts and introductions). Of the M >= 7.5 events that
   rupture either site, the reference model ruptures both in 100 percent,
   the segment-boundary barriers of factor 3 in 63 percent and of factor
   10 in 12 percent. The definitions differ (site slip in the model,
@@ -434,6 +435,10 @@ residual analysis for point processes, J. Am. Stat. Assoc., 83, 9-27.
 Pacheco, J. F., C. H. Scholz and L. R. Sykes (1992), Changes in
 frequency-size relationship from small to large earthquakes, Nature,
 355, 71-73.
+
+Rupture direction of paleoearthquakes on the Alpine Fault, New Zealand,
+as recorded by curved slickenlines (2024), Geology, 52(12), 917 (authors
+to be added).
 
 Savage, J. C. (1983), A dislocation model of strain accumulation and
 release at a subduction zone, J. Geophys. Res., 88, 4984-4996.

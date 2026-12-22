@@ -136,8 +136,10 @@ standard deviation; `results/sets/parameter_effects.md`):
 
 Other findings on this fault, from the calibration rounds:
 
-* Geometry and resolution matter little: the three geometries give the
-  same site statistics, event statistics and co-rupture within sampling
+* Geometry and resolution make no difference in this model, in which
+  geometry enters only through slip rates and slip amplitude; this says
+  nothing about the role of geometry on the fault. The three geometries
+  give the same site statistics, event statistics and co-rupture within sampling
   error, and 1 and 2 km patches agree within 10 yr, 0.02 in CV and 0.2 m
   (`results/full_campaign/`).
 * Large ruptures fall into two populations, shorter than about 60 km
@@ -148,7 +150,8 @@ Other findings on this fault, from the calibration rounds:
   them there.
 * Site records are slip-predictable: displacement correlates with the
   preceding interval (0.55 to 0.86 depending on the calibration) and
-  little with the following one.
+  little with the following one. This follows from capping slip at the
+  accumulated deficit and is not an independent prediction.
 * The mean interval at the north site depends strongly on the detection
   threshold (depending on the calibration, 400 to 460 yr at 0.5 to 1 m,
   460 to 550 yr at 2 m, 750 to 850 yr at 4 m).
@@ -257,14 +260,28 @@ within two approximate standard errors). Mean match fraction per case
 site, with the observations and their matching boxes (top), and the
 fraction of record sets that match (bottom).*
 
-* Mean intervals are easy to match once the budget is calibrated; CV is
-  the discriminating observation.
-* Regular models match the central record but rarely the irregular south
-  record; irregular models do the reverse. In every case the south and
-  central sites share more than 90 percent of their large ruptures, so
-  the observed contrast between them is rare in all of them. Barriers
-  at the segment boundaries separate the two sites but make both
-  irregular, and the north record then fails (set D).
+* For scale: an ideal model with the observed interval and CV at each
+  site and independent sites would match in about 71 percent of record
+  sets (lognormal intervals). The best cases, at 16 to 17 percent, are
+  consistent with the records but far from an ideal description.
+* Mean intervals are easy to match once the budget is calibrated; CV
+  discriminates between the cases.
+* Regular models match the central record more often than the south one;
+  irregular models do the reverse. The difference between the two observed
+  CVs is itself only 1.1 to 1.7 standard errors, and published values for
+  the southern record range from 0.33 to 0.44, so this is weak evidence
+  against any case.
+* Shared rupture is the stronger test, and was not used in the
+  calibration. In paleoseismic reconstructions of the last 19 to 20
+  earthquakes, 45 to 48 percent ruptured through the boundary between the
+  South Westland and Central sections (Howarth et al., 2021, and later
+  work; references in `docs/design.md`). Of the M >= 7.5 events that
+  rupture the south or the central site, those rupturing both are 100
+  percent in the reference case, 63 percent with barriers of factor 3
+  and 12 percent with factor 10. The definitions differ (site slip here,
+  dated evidence there), but the reference is far outside the sampling
+  error of 20 events and factor 3 is within it. That case fails the joint
+  match at the north site (7 percent), where a barrier was also placed.
 * The best-matching record sets of the reference case are close to the
   observations in every number (south 238 yr / 0.35, central 254 / 0.24,
   north 443 / 0.26; observed 268 / 0.40, 249 / 0.23, 413 / 0.25).
@@ -309,7 +326,9 @@ whole-fault irregularity. The constrained stochastic baseline predicts
 regular large ruptures (whole-fault M >= 7.5 CV about 0.25), maximum
 magnitudes of about 8.3, a moderate excess of large events over
 Gutenberg-Richter, Bath gaps of 1.3 and more, and large ruptures that
-mostly span the south and central sites together.
+mostly span the south and central sites together. The last of these
+disagrees with the observed fraction of shared ruptures (section 4.2),
+which was not a constraint; the predictions inherit that mismatch.
 
 ## 5. The analyses of the intercomparison, applied to stochseis
 
@@ -374,14 +393,16 @@ repository; the note is.
 | passing at B, from the south / north (35 km; ruptures reaching) | 0.41 (288) / 0.88 (16) | 0.61 (308) / 0.80 (5) | 0.65 (280) / 0.83 (23) | |
 | P(event within 50 yr) after 309 yr, south / central / north | - / 0.80 / 0.04 | 0.99 / 0.99 / 0.24 | 0.42 / 0.39 / 0.22 | |
 
-* The geometry change makes no difference beyond sampling: the reference
-  model gives site CVs of 0.21 at the south and central sites on the
+* The geometry change makes no difference beyond sampling, as expected
+  for a model in which geometry enters only through slip rates and slip
+  amplitude: the reference model gives site CVs of 0.21 at the south and central sites on the
   variable-dip mesh (50 realizations) and on the dip-transition mesh (20
   realizations).
 * The regular rows are close to the central record and more regular than
   the south record; the round-5 row is the reverse. The south and
   central sites share 91 to 99 percent of their large ruptures in every
-  row, so the model matches one of the two records, not both.
+  row, against 45 to 48 percent of earthquakes in the paleoseismic record
+  (definitions differ, section 4.2).
 * Boundary A stops almost nothing in the regular rows; boundary B stops
   35 to 60 percent of the ruptures arriving from the south. Few ruptures
   reach B from the north (5 to 23 in 90,000 yr), so those ratios are not
@@ -493,18 +514,17 @@ More informative comparisons:
 A simulator demonstrates something beyond this baseline if it matches the
 paleoseismic records together with:
 
-* the contrast between a regular central and a less regular south record
-  (not produced by any control tested here: clock, size rule, strength
-  heterogeneity, segment-boundary barriers);
+* rupture through the boundary between the South Westland and Central
+  sections in about half of the large earthquakes, without a barrier put
+  in by hand (section 4.2);
 * regular sites with near-Gutenberg-Richter statistics and standard
   aftershock sequences (here, regular sites come with characteristic
   sizes and weak triggering);
 * a mechanism for the controls this model imposes: the nucleation clock,
   the size rule and the deficit cap on slip.
 
-Shared predictions a simulator can be checked against: slip-predictable
-site records, hypocentres near the base of the seismogenic zone, and the
-ranges in section 4.3.
+Statistics a simulator can be checked against: hypocentres near the base
+of the seismogenic zone and the ranges in section 4.3.
 
 ## 7. Running
 

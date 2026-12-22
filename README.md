@@ -83,55 +83,71 @@ Alpine Fault meshes) is divided into patches of 1 to 2 km. On it:
 
 ## What we have learned
 
-Single fault (`examples/single_fault/`, 10 realizations of 10,000 yr per
-case) and Alpine Fault (`examples/nz_alpine/`, 50 realizations of
-20,000 yr per case and 900 calibration runs):
+Results come from the single fault (`examples/single_fault/`, 10
+realizations of 10,000 yr per case) and the Alpine Fault
+(`examples/nz_alpine/`, 50 realizations of 20,000 yr per case and 900
+calibration runs). `docs/design.md`, sections 1.1 and 1.2, gives the
+evidence rule by rule.
 
-1. **Three controls with separate signatures.**
-   * The *nucleation clock* (how strongly nucleation favours accumulated
-     slip deficit) sets timing regularity and nothing else: on the single
-     fault, CV of recurrence at points from 0.63 to 0.51 with b, Bath gap
-     and the size distribution unchanged.
-   * The *size rule* (whether large ruptures stop at random or only where
-     the fault is not ready) sets the shape of the size distribution,
-     from Gutenberg-Richter to a characteristic population of large events
-     (3.5 times the Gutenberg-Richter rate at M >= 7), and with it the
-     Bath gap and the regularity of large events.
-   * *Clustering* (the ETAS branching ratio) sets aftershock and foreshock
-     statistics (Bath gap 1.43 to 1.01, foreshock fraction 0.08 to 0.24)
-     and, when strong, makes recurrence irregular.
-2. **Regular recurrence needs slip limited by the deficit.** With slip set
-   by stress drop alone, slip at a point varies from event to event and
-   recurrence there stays irregular (CV of 0.4 and more); capping slip at
-   the accumulated deficit allows regular recurrence with normal
-   seismicity statistics.
-3. **Gutenberg-Richter has to be imposed**; ruptures stopped only by the
-   fault state give characteristic size distributions, with or without
-   quenched heterogeneity.
-4. **Final size is decided by arrest.** Nothing at nucleation determines
-   how large a rupture becomes, consistent with large earthquakes that
-   begin like small ones.
-5. **Mean intervals are easy, regularity is hard.** Once the slip budget
-   is calibrated, mean recurrence intervals and displacements follow from
-   slip rate and stress drop; the coefficient of variation is the
-   discriminating observation, and it has to be judged on records of the
-   observed length (a dozen events), which are more regular than long
-   runs.
-6. **Regularity and standard aftershock statistics are in tension.**
-   Regular records come with characteristic sizes and weak triggering
-   (Bath gaps of 1.3 and more); strong triggering gives standard Bath gaps
-   but irregular records.
-7. **Alpine Fault.** Models with regular, partly characteristic rupture,
-   weak triggering and deficit-capped slip match all three paleoseismic
-   records together about one time in six; irregular models about one
-   time in a hundred. Geometry (planar, variable dip, segmented) and
-   resolution (1 or 2 km) matter little. No control tested (clock, size
-   rule, strength heterogeneity, segment-boundary barriers) reproduces
-   the contrast between the regular central and the less regular south
-   record: the sites either share nearly all large ruptures, or, when
-   barriers separate them, both become irregular. The constraint-weighted
-   ensemble gives predictions with ranges for the comparison with the
-   physics-based simulators of the intercomparison.
+**Three simple rules carry most of the content:** a slip budget; ruptures
+that stop at random while small and only where the fault is not ready once
+large; and self-similar triggering.
+
+1. **What is put in.** Gutenberg-Richter comes from the random stopping
+   rule and Omori decay from the triggering kernel. Both are inputs;
+   ruptures stopped only by the fault state give characteristic sizes
+   instead, with or without quenched heterogeneity. Reproducing them is
+   not evidence for the model.
+2. **What follows.**
+   * Displacement divided by recurrence interval equals the slip rate,
+     with no free parameter; the three Alpine Fault records satisfy this
+     within about 5 percent.
+   * Bath's law emerges from Gutenberg-Richter and triggering, as
+     Helmstetter and Sornette (2003) showed; the mean gap depends on the
+     branching ratio (1.43 to 1.01 for 0.2 to 0.8), and is larger, about 2,
+     for ruptures that span an isolated fault.
+   * Foreshocks occur above chance from the same triggering.
+   * Large events become characteristic when they stop only at fault that
+     is not ready, and quasi-periodic when they fill the fault (M >= 7
+     events with the defaults: CV 0.38 on a 100 km fault, 0.82 on a 200 km
+     one).
+3. **What controls regularity.** The crossover size of the stopping rule,
+   how strongly nucleation favours accumulated deficit, and clustering.
+   The second acts mainly on timing (CV at points 0.63 to 0.51 on the
+   single fault, with b, Bath gap and size distribution unchanged). At
+   points on a long fault, a CV well below 0.4 also needed slip limited by
+   the local deficit.
+4. **Regular records and a standard Bath gap are hard to combine** in this
+   model: the regular Alpine calibrations have mean gaps of 1.3 and more.
+   Part of this is structural for a single isolated fault.
+5. **Alpine Fault: consistent, but a partial match.** Ten parameters were
+   varied against ten numbers. The regular models match all three records
+   at once in about 16 percent of synthetic record sets, irregular ones in
+   about 1 percent; an ideal model with the observed intervals and CVs
+   would pass the same test in about 71 percent.
+6. **Alpine Fault: the clearest mismatch is shared rupture.** In
+   paleoseismic reconstructions, 45 to 48 percent of the last 19 to 20
+   earthquakes ruptured through the boundary between the South Westland
+   and Central sections (Howarth et al., 2021, and later work). In the
+   reference model every M >= 7.5 event that ruptures one of the two sites
+   ruptures both. Barriers of moderate strength (factor 3) at all segment
+   boundaries bring this to 63 percent, within sampling error of the
+   observations, but then the north record is not matched. A single
+   barrier between the two sections is the simplest addition suggested by
+   the data and is untested.
+7. **What should not be concluded.** The difference between the regular
+   central (CV 0.23) and less regular south (0.40) record is 1.1 to 1.7
+   standard errors, too weak to reject a model. Results do not depend on
+   fault geometry because geometry enters the model only through slip
+   rates and slip amplitude, not because it is unimportant for the fault.
+   Slip-predictable records follow directly from capping slip at the
+   deficit. That a rupture's final size is not set at nucleation is an
+   assumption of the growth rule.
+
+The ingredients are known as point processes: stress release models
+(Vere-Jones, 1978), long-term fault memory (Neely et al., 2022), and their
+combination with short-term triggering (Schoenberg and Bolt, 2000).
+stochseis adds finite ruptures with slip on a fault surface.
 
 ## Examples
 

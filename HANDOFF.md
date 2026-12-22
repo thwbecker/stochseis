@@ -55,18 +55,19 @@ and what comes next.
 
 ## 2. What has been established
 
-The numbered findings in `README.md` ("What we have learned") are the
-summary. In one paragraph: timing regularity, the shape of the size
-distribution and aftershock statistics are controlled separately by the
-nucleation clock, the size rule and the branching ratio; regular
-recurrence at a point requires slip limited by the accumulated deficit;
-Gutenberg-Richter has to be imposed; rupture size is decided by arrest;
-mean recurrence intervals are easy to match and regularity is the
-discriminating observation, judged on records of the observed length;
-regular records come with characteristic sizes and weak triggering; on
-the Alpine Fault the regular, characteristic, weakly triggered models
-match all three records about one time in six, and no control tested
-reproduces the contrast between the central and south records.
+`README.md` ("What we have learned") and `docs/design.md` (sections 1.1
+and 1.2) were reassessed on 21 December 2026 and are the summary. In one
+paragraph: three rules carry most of the content (slip budget; random
+stopping while small and state-controlled stopping once large;
+self-similar triggering); Gutenberg-Richter and Omori decay are inputs;
+Bath's law, foreshocks, characteristic sizes and quasi-periodicity follow;
+the Alpine Fault records are matched only in part (16 percent of record
+sets against about 71 percent for an ideal model); and the clearest
+mismatch is that the regular models rupture the south and central
+sections together nearly always, the observations about half the time.
+Earlier versions of this file and of the README treated the difference in
+CV between the south and central records as the main mismatch; it is only
+1.1 to 1.7 standard errors.
 
 ## 3. Decisions and their reasons
 
@@ -147,11 +148,14 @@ core: about 1 min with events down to M4, about 12 min down to M3.
 
 ## 5. Open issues
 
-1. **South-central contrast on the Alpine Fault.** Not reproduced by the
-   clock, size rule, strength heterogeneity or segment-boundary barriers
-   (barriers separate the sites but make both irregular). Remaining
-   possibility: an intrinsically different southern segment (stress
-   drop, clock or loading), which is site-specific tuning.
+1. **Shared rupture of the south and central sections.** Observed in 45
+   to 48 percent of earthquakes, nearly always in the regular models.
+   Barriers at all four segment boundaries give 63 percent (factor 3) and
+   12 percent (factor 10) but spoil the north record. Next test: one
+   barrier, between the two sections only. This needs a strength factor
+   per boundary; `segment_boundary_strength` now applies to all of them.
+   The constraint-weighted predictions were not conditioned on shared
+   rupture and inherit this mismatch.
 2. **Regularity versus aftershock statistics** is a property of the model
    class, to be stated in the comparison.
 3. **Hierarchical patches (E23)**: sweep not yet run.
@@ -223,6 +227,10 @@ resemble a UCERF3 region, compared with the UCERF3 example.
 
 ### 6.3 Also pending
 
+* Single barrier between the South Westland and Central sections
+  (section 5, item 1), and a minimal model with only the slip budget, b,
+  the crossover size, one displacement scale and the branching ratio
+  (`docs/design.md`, section 1.1).
 * E23 sweep on the single fault (hierarchical patches).
 * Intercomparison analysis: place the physics-based models' emergent
   statistics inside the stochastic ranges and compare

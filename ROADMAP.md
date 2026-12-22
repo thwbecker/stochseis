@@ -23,6 +23,13 @@ in git.
 
 ## Next
 
+* Alpine Fault: a barrier at one segment boundary only (between the South
+  Westland and Central sections), tested against the observed fraction of
+  shared ruptures as well as the site records.
+* A minimal model: slip budget, b, crossover size of the stopping rule,
+  one displacement scale, branching ratio; does it do as well as the
+  ten-parameter calibration?
+
 4. UCERF3 (`examples/ucerf3/`): multi-section fault container with
    connections (`docs/networks.md` stage N2), UCERF3 subsection loader and
    connection rules (N3), calibration against UCERF3 regional and
